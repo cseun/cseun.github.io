@@ -117,7 +117,7 @@ class Document:
 def portfolio():
     d = Document('choi-seeun-hmi-portfolio.pdf', '포트폴리오')
     d.page('HMI 엔지니어 포트폴리오', 'CHOI SEEUN  /  PLC · HMI · FIELD TROUBLESHOOTING')
-    d.paragraph('PLC 신호의 용도와 쓰기 주체를 먼저 정하고, 조작·상태·오류를 현장에서 확인할 수 있는 화면으로 구성했습니다. 검사장비 기술 지원에서는 센서값과 원시 로그를 대조하며 이상 원인을 단계적으로 좁혔습니다.', 9.5, 16)
+    d.paragraph('신호와 데이터로 동작과 운영을 연결합니다. PLC/HMI와 임베디드 센서 제어부터 현장 로그 분석, API·백오피스 데이터 연동까지 현장에서 바로 작동하는 시스템을 구현해 왔습니다.', 9.5, 16)
     d.section('01  PLC · HMI | 2인 팀 프로젝트', 'MELSEC Q / MPS · GX Works2 · GT Designer3')
     d.row('제작 환경', 'H/W: 미쓰비시 Q 시리즈 PLC · MPS 장비 · 서보 모터. S/W: GX Works2(PLC 로직 설계) · GT Designer3(HMI 화면 작화).')
     d.row('구현 내용', 'Main·Equipment·Manual·Servo Control HMI와 기본 자동·수동·램프·창고 비움 래더를 구현하고 M/D 주소를 확정했습니다.')
