@@ -126,6 +126,7 @@ def portfolio():
     d.images([('plc-manual.jpg', 'Manual Control · 적재·배출과 실린더 수동 조작'),
               ('plc-servo.jpg', 'Servo Control · 위치·속도·오류·경고 표시')], height=177)
     d.row('태그 매핑 예시', 'HMI 조작 버튼 → M200–M299 · 서보 현재 위치·속도 → D20–D29 · 에러 번호 → D40–D49')
+    d.row('팀 시연 영상', '<link href="https://youtu.be/znzzlSNY5Mo" color="#0D6B62"><u>PLC·HMI 연동 시연 보기 (YouTube · 2분 2초)</u></link>')
     d.section('문제 분석 · 대응', 'PLC·HMI 기능 통합 과정에서 확인한 문제')
     d.row('코드 병합', '래더와 HMI의 주소 기준이 달라질 수 있어 공통 M/D 할당표를 확정하고 병합 시 신호 용도를 맞췄습니다.')
     d.row('서보·수치 문제', '전원 직후 서보 기동 실패에는 초기 타이머로 약 1초 지연을 적용했습니다. HMI 입력 숫자와 PLC 제어에 필요한 시간·속도 단위가 달라 D 레지스터 값을 스케일링했습니다.')
