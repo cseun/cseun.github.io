@@ -91,3 +91,9 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 @media(max-width:650px){.eyebrow{font-size:11px}.mapping-row,.mapping-row code,.signal-node small,.signal-node span,.header-contact{font-size:11px}.signal-node small{letter-spacing:-.02em}.signal-node{padding:9px 6px}.site-header nav{grid-column:1/-1;grid-row:2;gap:8px;margin-top:8px;overflow-x:auto;font-size:12px}.site-header nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:19px;background:#fff}.header-contact{grid-row:3}}
 /* inspection path: number beside text on medium and small widths */
 @media(max-width:900px){.path-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;min-height:0;padding:10px 14px}.path-steps small{grid-row:1/span 2;align-self:center;margin:0}.path-steps strong{grid-column:2;margin:0}.path-steps span{grid-column:2;margin-top:1px}}
+/* hero: eyebrow label moved above the PDF buttons */
+.hero-layout{grid-template-rows:auto}
+.hero-profile-photo{grid-row:1}
+.hero-copy{grid-row:1;align-self:center}
+.hero-copy .eyebrow{margin:0 0 10px}
+@media(max-width:650px){.hero-layout{grid-template-rows:auto auto}.hero-profile-photo{grid-row:1}.hero-copy{grid-row:2}}
