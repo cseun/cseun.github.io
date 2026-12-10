@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-54">
+  <link rel="stylesheet" href="style.css?v=20261210-71">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,7 +30,7 @@
         <div class="hero-copy">
           <h1 id="hero-title">최세은 <span>· HMI 엔지니어</span></h1>
           <p class="hero-statement">설비의 신호를 화면과 동작으로 연결합니다.</p>
-          <p class="hero-lede">PLC·HMI 프로젝트에서 제어 주소를 먼저 정의하고 수동 조작·서보 점검 화면을 구성했습니다. 제조 현장에서는 센서값과 로그를 대조하며 검사장비의 일시적 이상에 대응했습니다.</p>
+          <p class="hero-lede">PLC·HMI 프로젝트에서 제어 주소를 먼저 정의하고 수동 조작·서보 점검 화면을 구성했습니다.<br>제조 현장에서는 센서값과 로그를 대조하며 검사장비의 일시적 이상에 대응했습니다.</p>
           <div class="hero-tags" aria-label="핵심 경험"><span>웹 백엔드 1년 7개월</span><span>검사장비 기술 지원 6개월</span></div>
           <div class="hero-credentials" aria-label="학력 및 교육 요약">
             <div class="hero-credential"><img src="../assets/singgu-symbol.png" alt="" width="946" height="946"><p><strong>신구대학교 · IT소프트웨어학과 졸업</strong><span>3년제 · 2025년 졸업 · 학점 <b>4.19 / 4.5</b></span></p></div>
@@ -60,16 +60,16 @@
 
     <section class="overview" aria-label="포트폴리오 요약">
       <div class="wrap overview-grid">
-        <div><span class="overview-num">01</span><strong>PLC · HMI</strong><small>2인 팀 프로젝트</small></div>
-        <div><span class="overview-num">02</span><strong>현장 이상 대응</strong><small>검사장비 기술 지원 6개월</small></div>
-        <div><span class="overview-num">03</span><strong>연관 소프트웨어</strong><small>CAN 계기판 · 웹 백엔드</small></div>
+        <a href="#plc"><span class="overview-num">01</span><strong>PLC · HMI</strong><small>2인 팀 프로젝트</small></a>
+        <a href="#field"><span class="overview-num">02</span><strong>현장 이상 대응</strong><small>검사장비 기술 지원 6개월</small></a>
+        <a href="#experience"><span class="overview-num">03</span><strong>연관 소프트웨어</strong><small>CAN 계기판 · 웹 백엔드</small></a>
       </div>
     </section>
 
     <section id="plc" class="section wrap" aria-labelledby="plc-title">
       <div class="section-heading"><p class="section-index">01 / DIRECT PROJECT</p><h2 id="plc-title">PLC 신호 기준부터 HMI 화면까지</h2><p>2인 팀 · MELSEC Q / MPS · GX Works2 / GT Designer3</p></div>
       <div class="feature-intro">
-        <div><span class="micro-label">구현 내용</span><p>Main·Equipment·Manual·Servo Control 화면을 제작하고 M/D 주소 체계를 확정했습니다. 기본 자동·수동·램프와 창고 비움 버튼 래더를 구현한 뒤, PLC 로직과 HMI 화면을 연동해 시연했습니다.</p></div>
+        <div><span class="micro-label">구현 내용</span><p>Main·Equipment·Manual·Servo Control 화면을 제작하고 M/D 주소 체계를 확정했습니다.<br>기본 자동·수동·램프와 창고 비움 버튼 래더를 구현한 뒤, PLC 로직과 HMI 화면을 연동해 시연했습니다.</p></div>
       </div>
       <div class="plc-environment">
         <figure class="plc-environment-photo"><img src="../assets/plc-control-panel.png" alt="미쓰비시 MELSEC Q 시리즈 PLC 제어반의 CPU와 입출력 모듈" width="1280" height="574" loading="lazy"><figcaption>PLC 제어반 · CPU 및 입출력 모듈</figcaption></figure>
@@ -77,16 +77,16 @@
       </div>
       <section class="mps-flow" aria-labelledby="mps-flow-title">
         <div class="mps-flow-heading"><div><span class="micro-label">PROCESS · MPS</span><h3 id="mps-flow-title">기본 동작과 적재·배출 분기</h3></div><p>PLC·HMI 연동 공정 흐름</p></div>
-        <svg class="mps-svg" viewBox="0 0 960 330" role="img" aria-label="MPS 공정 순서도: 시작 조건, 기본 공정(공급·가공·분배), 금속·비금속 판별과 누적 수량 확인 후 3개 이하는 창고 적재, 4개 이상은 배출 경로로 분기하고, 소재가 있으면 공급 단계로 돌아가 반복하며 3초간 소재가 없으면 시스템 초기화 후 대기">
+        <svg class="mps-svg" viewBox="0 0 960 385" role="img" aria-label="MPS 공정 순서도: 시작 조건, 기본 공정(공급·가공·분배), 금속·비금속 판별과 누적 수량 확인 후 3개 이하는 창고 적재, 4개 이상은 배출 경로로 분기하고, 소재가 있으면 공급 단계로 돌아가 반복하며 3초간 소재가 없으면 시스템 초기화 후 대기">
           <defs><marker id="mps-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d6b62"/></marker></defs>
-          <g stroke="#0d6b62" stroke-width="2" fill="none" marker-end="url(#mps-ar)"><path d="M180 70H220"/><path d="M400 70H440"/><path d="M600 70H750V150"/><path d="M710 205H640"/><path d="M790 205H850"/><path d="M850 280H360Q320 280 310 250V112" stroke-dasharray="6 5"/></g>
+          <g stroke="#0d6b62" stroke-width="2" fill="none" marker-end="url(#mps-ar)"><path d="M180 70H220"/><path d="M400 70H440"/><path d="M600 70H750V143"/><path d="M668 205H642"/><path d="M832 205H848"/><path d="M850 335H360Q320 335 310 305V112" stroke-dasharray="6 5"/></g>
           <g><rect x="20" y="30" width="160" height="80" fill="#fff" stroke="#dce5e7"/><text x="34" y="54" font-size="12" fill="#0d6b62" font-family="monospace" font-weight="700">01 시작 조건</text><text x="34" y="77" font-size="14" font-weight="700" fill="#17242e">전원 ON · 서보 준비</text><text x="34" y="97" font-size="12.5" fill="#586771">설비 버튼 입력</text></g>
           <g><rect x="220" y="30" width="180" height="80" fill="#e8f3ef" stroke="#90bfb2"/><text x="234" y="54" font-size="12" fill="#0d6b62" font-family="monospace" font-weight="700">02 기본 공정</text><text x="234" y="77" font-size="14" font-weight="700" fill="#17242e">공급 → 가공 → 분배</text><text x="234" y="97" font-size="12.5" fill="#586771">소재 이송</text></g>
           <g><rect x="440" y="30" width="160" height="80" fill="#17242e"/><text x="454" y="54" font-size="12" fill="#8fd6c2" font-family="monospace" font-weight="700">03 조건 분기</text><text x="454" y="77" font-size="13.5" font-weight="700" fill="#fff">금속·비금속 판별</text><text x="454" y="97" font-size="12.5" fill="#d3e4df">누적 수량 확인</text></g>
-          <polygon points="750,150 820,205 750,260 680,205" fill="#fff" stroke="#17242e" stroke-width="2"/><text x="750" y="201" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17242e">누적 수량</text><text x="750" y="220" text-anchor="middle" font-size="12" fill="#586771">3개 기준</text>
+          <polygon points="750,143 832,205 750,267 668,205" fill="#fff" stroke="#17242e" stroke-width="2"/><text x="750" y="201" text-anchor="middle" font-size="12.5" font-weight="700" fill="#17242e">누적 수량</text><text x="750" y="220" text-anchor="middle" font-size="12" fill="#586771">3개 기준</text>
           <g><rect x="440" y="170" width="200" height="70" fill="#fff" stroke="#dce5e7"/><rect x="440" y="170" width="5" height="70" fill="#0d6b62"/><text x="458" y="194" font-size="12" fill="#0d6b62" font-family="monospace" font-weight="700">누적 3개 이하</text><text x="458" y="216" font-size="15" font-weight="700" fill="#17242e">창고 적재</text><text x="458" y="234" font-size="12" fill="#586771">금속·비금속 구분 저장</text></g>
           <g><rect x="850" y="170" width="100" height="70" fill="#fff" stroke="#dce5e7"/><rect x="850" y="170" width="5" height="70" fill="#b67725"/><text x="864" y="194" font-size="11.5" fill="#8a591c" font-family="monospace" font-weight="700">4개 이상</text><text x="864" y="216" font-size="15" font-weight="700" fill="#17242e">배출 경로</text><text x="864" y="234" font-size="11" fill="#586771">배출 위치로 이송</text></g>
-          <g><rect x="360" y="260" width="590" height="60" fill="#17242e"/><text x="376" y="285" font-size="12" fill="#8fd6c2" font-family="monospace" font-weight="700">↺ 04 반복·종료</text><text x="376" y="306" font-size="13" fill="#fff"><tspan font-weight="700">소재 있음</tspan> → 공급 단계로 돌아가 반복</text><text x="680" y="306" font-size="13" fill="#fff"><tspan font-weight="700">3초간 소재 없음</tspan> → 시스템 초기화 후 대기</text></g>
+          <g><rect x="360" y="305" width="590" height="60" fill="#17242e"/><text x="376" y="330" font-size="12" fill="#8fd6c2" font-family="monospace" font-weight="700">↺ 04 반복·종료</text><text x="376" y="351" font-size="13" fill="#fff"><tspan font-weight="700">소재 있음</tspan> → 공급 단계로 돌아가 반복</text><text x="680" y="351" font-size="13" fill="#fff"><tspan font-weight="700">3초간 소재 없음</tspan> → 시스템 초기화 후 대기</text></g>
         </svg>
         <ol class="mps-track">
           <li class="mps-step"><span class="mps-no">01</span><strong>시작 조건</strong><b>전원 ON · 서보 준비 완료</b><small>동작 조건 충족 후 설비 버튼 입력</small></li>
@@ -104,7 +104,6 @@
         <figure class="screen"><div class="screen-image"><img src="../assets/plc-manual.jpg" alt="Manual Control HMI: 적재·배출, 창고와 실린더의 수동 조작 화면" width="718" height="541" loading="lazy"></div><figcaption><span>SCREEN 02</span><strong>Manual Control</strong><p>적재·배출과 실린더 수동 조작을 한 화면에 구성</p></figcaption></figure>
         <figure class="screen"><div class="screen-image"><img src="../assets/plc-servo.jpg" alt="Servo Control HMI: 원점 복귀, 위치 티칭, JOG 속도, 에러·경고 번호와 Error Reset 화면" width="721" height="545" loading="lazy"></div><figcaption><span>SCREEN 03</span><strong>Servo Control</strong><p>원점 복귀·위치 티칭·JOG, 현재 위치·속도와 에러·경고 번호 표시</p></figcaption></figure>
       </div>
-      <p class="screen-tag-example"><strong>태그 매핑 예시</strong> HMI 조작 버튼 → M200~M299 · 서보 현재 위치·속도 → D20~D29 · 에러 번호 → D40~D49</p>
       <div class="plc-demo" aria-label="팀 프로젝트 시연 영상"><div class="plc-demo-heading"><span class="micro-label">TEAM DEMO · 2:02</span><strong>실제 MPS 장비의 PLC·HMI 연동 시연</strong><a href="https://youtu.be/znzzlSNY5Mo" target="_blank" rel="noopener noreferrer">YouTube에서 열기<svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div><div class="plc-demo-player"><iframe src="https://www.youtube-nocookie.com/embed/znzzlSNY5Mo" title="대한상공 PLC 미니 프로젝트 · MPS 공정 제어 및 HMI 연동 시연" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
 
       <div class="subsection-heading"><div><p class="section-index">SIGNAL FLOW &amp; TAG MAP</p><h3>화면 조작과 PLC 상태의 주소를 분리</h3></div><p>공통 주소표를 먼저 정의해 팀의 작업 경계를 맞췄습니다.</p></div>
@@ -116,11 +115,12 @@
           <span class="flow-arrow" aria-hidden="true">→</span>
         <div class="signal-node"><small>HMI</small><strong>화면</strong><span>조작 · 표시 · 점검</span></div>
         </div>
-        <dl class="tag-map">
-          <div><dt>M 레지스터</dt><dd><span><code>M0~M99</code>자동 동작</span><span><code>M100~M199</code>수동 동작</span><span class="hl"><code>M200~M299</code>HMI 조작</span><span class="hl"><code>M300~M399</code>HMI 표시</span><span><code>M400~M499</code>내부 플래그</span><span><code>M500~M599</code>서보 제어</span></dd></div>
-          <div><dt>D 레지스터</dt><dd><span><code>D0~D9</code>수량</span><span><code>D10~D19</code>Tact Time</span><span><code>D20~D29</code>서보 상태</span><span><code>D30~D39</code>서보 설정</span><span><code>D40~D49</code>알람·에러</span><span><code>D50~</code>창고 상태</span></dd></div>
-          <div><dt>I / O</dt><dd><span><code>X00~X1F</code>MPS 입력</span><span><code>Y20~Y5F</code>MPS 출력</span><span><code>X70~</code>서보 입력</span><span><code>Y70~</code>서보 출력</span></dd></div>
-        </dl>
+      <dl class="tag-map">
+          <div><dt>M 레지스터</dt><dd><span><code>M0~M99</code> 자동 동작</span> <span><code>M100~M199</code> 수동 동작</span> <span class="hl"><code>M200~M299</code> HMI 조작</span> <span class="hl"><code>M300~M399</code> HMI 표시</span> <span><code>M400~M499</code> 내부 플래그</span> <span><code>M500~M599</code> 서보 제어</span></dd></div>
+          <div><dt>D 레지스터</dt><dd><span><code>D0~D9</code> 수량</span> <span><code>D10~D19</code> Tact Time</span> <span><code>D20~D29</code> 서보 상태</span> <span><code>D30~D39</code> 서보 설정</span> <span><code>D40~D49</code> 알람·에러</span> <span class="open"><code>D50~</code> 창고 상태</span></dd></div>
+          <div><dt>I / O</dt><dd><span><code>X00~X1F</code> MPS 입력</span> <span><code>Y20~Y5F</code> MPS 출력</span> <span class="open"><code>X70~</code> 서보 입력</span> <span class="open"><code>Y70~</code> 서보 출력</span></dd></div>
+          </dl>
+        <table class="tag-table"><thead><tr><th scope="col">주소</th><th scope="col">용도</th></tr></thead><tbody><tr><td><code>M0~M199</code></td><td>자동·수동 동작</td></tr><tr><td><code>M200~M399</code></td><td>HMI 조작·표시</td></tr><tr><td><code>M400~M599</code></td><td>내부 플래그·서보 제어</td></tr><tr><td><code>D0~D9</code></td><td>수량</td></tr><tr><td><code>D10~D19</code></td><td>Tact Time</td></tr><tr><td><code>D20~D39</code></td><td>서보 상태·설정</td></tr><tr><td><code>D40~D49</code></td><td>알람·에러</td></tr><tr><td><code>D50~</code></td><td>창고 상태</td></tr><tr><td><code>X00~X1F · Y20~Y5F</code></td><td>MPS 입력 · 출력</td></tr><tr><td><code>X70~ · Y70~</code></td><td>서보 입력 · 출력</td></tr></tbody></table>
         <p>조작과 상태 표시의 주소 소유권을 나눠 화면과 PLC 로직의 작업 기준을 맞췄습니다.</p>
       </div>
       <div class="subsection-heading problem-heading"><div><p class="section-index">PROBLEM · ANALYSIS · RESPONSE</p><h3>문제 분석 · 대응</h3></div><p>기능 통합 과정에서 확인한 문제와 조치를 정리했습니다.</p></div>
@@ -155,14 +155,18 @@
           </div>
           <div class="hold-rule-section">
           <span class="micro-label">TEMPORARY HANDLING RULE · 임시 처리 규칙</span>
-          <!-- TODO(확인필요): 최초 값(직전 값이 없는 경우)의 처리와 "5회 이상"이 연속 발생을 뜻하는지 사용자 재확인 예정 -->
-          <table>
+          <svg class="rule-chart" viewBox="0 0 860 372" role="img" aria-label="임시 처리 규칙 순서도: 검사 회차마다 수신값을 로그에 기록한 뒤 오류값인지 확인합니다. 오류값이 아니면 그대로 사용하고, 1회차에 발생했으면 센서 기본값으로 대체하며, 중간 회차에서 오류값이 5회 이상이면 NG 처리하고 5회 미만이면 바로 직전 값으로 대체합니다">
+            <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34454c"/></marker></defs><g stroke="#34454c" stroke-width="2.4" fill="none" marker-end="url(#ha)"><path d="M92 200H108"/><path d="M262 200H282"/><path d="M420 200H473"/><path d="M615 200H668"/><path d="M350 148V98"/><path d="M545 148V98"/><path d="M740 148V98"/><path d="M740 252V296"/></g><rect x="6" y="178" width="86" height="44" rx="22" fill="#34454c"/><text x="49" y="205" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">수신값</text><rect x="110" y="168" width="152" height="64" rx="9" fill="#eef2f3" stroke="#9aa9ae" stroke-width="1.6"/><text x="186.0" y="197.0" text-anchor="middle" font-size="14" font-weight="700" fill="#17242e">로그에 기록</text><text x="186.0" y="215.0" text-anchor="middle" font-size="10.5" fill="#586771">제품당 검사 20회 · 매 회차</text><polygon points="280,200 350,148 420,200 350,252" fill="#fff" stroke="#34454c" stroke-width="2"/><text x="350" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#17242e">오류값인가?</text><polygon points="475,200 545,148 615,200 545,252" fill="#fff" stroke="#34454c" stroke-width="2"/><text x="545" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#17242e">1회차에 발생?</text><text x="545" y="217" text-anchor="middle" font-size="12" fill="#586771">(첫 회차)</text><polygon points="668,200 740,148 812,200 740,252" fill="#fff" stroke="#34454c" stroke-width="2"/><text x="740" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#17242e">오류값 5회 이상?</text><text x="428" y="190" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b">예</text><text x="623" y="190" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b">아니오</text><text x="625" y="226" font-size="11.5" fill="#c0392b" font-weight="700">중간 회차</text><text x="358" y="134" text-anchor="start" font-size="13" font-weight="700" fill="#2d7d46">아니오</text><text x="553" y="134" text-anchor="start" font-size="13" font-weight="700" fill="#1f5fbf">예</text><text x="748" y="134" text-anchor="start" font-size="13" font-weight="700" fill="#c0392b">예</text><text x="748" y="280" text-anchor="start" font-size="13" font-weight="700" fill="#c27414">아니오 (5회 미만)</text><rect x="265" y="34" width="170" height="64" rx="9" fill="#e8f3ef" stroke="#4f9a76" stroke-width="2"/><text x="350.0" y="71.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6b44">수신값 그대로 사용</text><rect x="460" y="34" width="170" height="64" rx="9" fill="#e7eefb" stroke="#2f6bd0" stroke-width="2"/><text x="545.0" y="71.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f4fa0">센서 기본값으로 대체</text><rect x="655" y="34" width="170" height="64" rx="9" fill="#fdeaea" stroke="#c0392b" stroke-width="2.6"/><text x="740.0" y="71.0" text-anchor="middle" font-size="15" font-weight="700" fill="#a82b20">NG 처리</text><rect x="635" y="298" width="210" height="56" rx="9" fill="#fdf1dc" stroke="#e0a24a" stroke-width="2"/><text x="740.0" y="331.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b35f00">바로 직전 값으로 대체</text><text x="618" y="332" text-anchor="end" font-size="12.5" fill="#586771">다음 회차 반복 (2~20회차)</text>
+          </svg>
+          <p class="rule-caption">제품당 검사 20회 중 첫 회차에 오류값이 발생하면 센서 기본값으로 대체하고, 중간 회차에 발생하면 바로 직전 값으로 대체합니다. 오류값이 5회 이상 발생하면 NG 처리하며, 각 회차마다 실제로 찍힌 값은 로그에 계속 기록합니다. 오류값이 아닌 수신값은 그대로 사용합니다.</p>
+          <table class="rule-table">
             <thead><tr><th scope="col">수신 조건</th><th scope="col">처리</th></tr></thead>
             <tbody>
               <tr><td>수신값이 오류값이 아니면</td><td>그대로 사용</td></tr>
-              <tr><td>오류값이고 직전 값이 없는 최초 값이면</td><td>기본값 적용</td></tr>
-              <tr><td>오류값이고 5회 미만이면</td><td>바로 직전 값을 사용하고 로그에 기록</td></tr>
-              <tr><td>오류값이 5회 이상 동일하게 나오면</td><td>NG 처리</td></tr>
+              <tr><td>검사 20회 중 첫 회차에 오류값이 발생하면</td><td>센서 기본값으로 대체</td></tr>
+              <tr><td>중간 회차에 오류값이 발생하면</td><td>바로 직전 값으로 대체</td></tr>
+              <tr><td>오류값이 5회 이상 발생하면</td><td>NG 처리</td></tr>
+              <tr><td>각 회차마다</td><td>실제로 찍힌 값을 로그에 계속 기록</td></tr>
             </tbody>
           </table>
           </div>
