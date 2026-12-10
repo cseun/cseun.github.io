@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-28">
+  <link rel="stylesheet" href="style.css?v=20261210-29">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -60,7 +60,7 @@
     </section>
 
     <section class="signal-section" aria-label="HMI 신호 흐름 요약"><div class="wrap"><div class="signal-card">
-          <div class="signal-card-head"><span class="status-dot"></span><span>SIGNAL FLOW</span><span>01 / 04</span></div>
+          <div class="signal-card-head"><span class="status-dot"></span><span>SIGNAL FLOW</span></div>
           <div class="signal-flow">
             <div class="signal-node"><small>FIELD INPUT</small><strong>X 입력</strong><span>센서 · 버튼</span></div>
             <span class="flow-arrow" aria-hidden="true">→</span>
@@ -68,9 +68,6 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <div class="signal-node"><small>HMI</small><strong>화면</strong><span>조작 · 표시 · 점검</span></div>
           </div>
-          <div class="signal-ledger"><span>HMI 버튼 쓰기</span><code>M200~M299</code></div>
-          <div class="signal-ledger"><span>PLC 상태 표시</span><code>M300~M399</code></div>
-          <div class="signal-ledger"><span>알람·에러 데이터</span><code>D40~D49</code></div>
           <p>조작과 상태 표시의 주소 소유권을 나눠 화면과 PLC 로직의 작업 기준을 맞췄습니다.</p>
         </div></div>
     </section>
