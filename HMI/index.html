@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="최세은의 HMI 엔지니어 포트폴리오. PLC 태그·신호 주소 설계, HMI 화면 구성, 검사장비 센서·통신 이상 대응 경험을 정리했습니다.">
+  <title>최세은 · HMI 엔지니어 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261210-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="최세은 기본 포트폴리오로 이동"><span class="brand-mark">CS</span><span>최세은 <small>/ HMI PORTFOLIO</small></span></a>
+      <nav aria-label="HMI 포트폴리오 메뉴">
+        <a href="#plc">PLC · HMI</a>
+        <a href="#field">현장 대응</a>
+        <a href="#experience">경험</a>
+        <a class="back-link" href="/">기본 포트폴리오 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">HMI ENGINEER PORTFOLIO <span>·</span> CHOI SEEUN</p>
+          <h1 id="hero-title">설비의 신호를<br><em>화면과 동작</em>으로 연결합니다.</h1>
+          <p class="hero-lede">PLC·HMI 프로젝트에서 제어 주소를 먼저 정의하고 수동 조작·서보 점검 화면을 구성했습니다. 제조 현장에서는 센서값과 로그를 대조하며 검사장비의 일시적 이상에 대응했습니다.</p>
+          <div class="hero-tags" aria-label="핵심 경험"><span>MELSEC Q · MPS</span><span>GX Works2 · GT Designer3</span><span>C# 검사장비 기술 지원</span></div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#plc">PLC · HMI 작업 보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="../assets/choi-seeun-hmi-career.pdf" download="최세은_HMI_경력기술서.pdf">HMI 경력기술서 PDF ↓</a>
+          </div>
+        </div>
+        <aside class="signal-card" aria-label="HMI 신호 흐름 요약">
+          <div class="signal-card-head"><span class="status-dot"></span><span>SIGNAL FLOW</span><span>01 / 04</span></div>
+          <div class="signal-flow">
+            <div class="signal-node"><small>FIELD INPUT</small><strong>X 입력</strong><span>센서 · 버튼</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="signal-node active"><small>PLC</small><strong>M / D</strong><span>동작 · 상태 · 데이터</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="signal-node"><small>HMI</small><strong>화면</strong><span>조작 · 표시 · 점검</span></div>
+          </div>
+          <div class="signal-ledger"><span>HMI 버튼 쓰기</span><code>M200–M299</code></div>
+          <div class="signal-ledger"><span>PLC 상태 표시</span><code>M300–M399</code></div>
+          <div class="signal-ledger"><span>알람·에러 데이터</span><code>D40–D49</code></div>
+          <p>조작과 상태 표시의 주소 소유권을 나눠 화면과 PLC 로직의 작업 기준을 맞췄습니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="overview" aria-label="포트폴리오 요약">
+      <div class="wrap overview-grid">
+        <div><span class="overview-num">01</span><strong>PLC · HMI</strong><small>2인 팀 프로젝트</small></div>
+        <div><span class="overview-num">02</span><strong>현장 이상 대응</strong><small>검사장비 기술 지원 6개월</small></div>
+        <div><span class="overview-num">03</span><strong>연관 소프트웨어</strong><small>CAN 계기판 · 웹 백엔드</small></div>
+      </div>
+    </section>
+
+    <section id="plc" class="section wrap" aria-labelledby="plc-title">
+      <div class="section-heading"><p class="section-index">01 / DIRECT PROJECT</p><h2 id="plc-title">PLC 신호 기준부터 HMI 화면까지</h2><p>2인 팀 · MELSEC Q / MPS · GX Works2 / GT Designer3</p></div>
+      <div class="feature-intro">
+        <div><span class="micro-label">내 담당</span><p>수동·자동 동작 제어와 HMI 화면 구성. 적재·배출 조작, 실린더 상태, 서보 점검 정보를 화면에서 확인하도록 배치했습니다.</p></div>
+        <div><span class="micro-label">먼저 정한 기준</span><p>팀원이 PLC 로직과 화면을 나눠 작업하기 전에 M/D 레지스터와 X/Y I/O의 용도, HMI·PLC의 쓰기 영역을 정의했습니다.</p></div>
+      </div>
+      <div class="screens">
+        <figure class="screen"><div class="screen-image"><img src="../assets/plc-manual.jpg" alt="Manual Control HMI: 적재·배출, 창고와 실린더의 수동 조작 화면" width="718" height="541" loading="lazy"></div><figcaption><span>SCREEN 01</span><strong>Manual Control</strong><p>적재·배출과 실린더 수동 조작을 한 화면에 구성</p></figcaption></figure>
+        <figure class="screen"><div class="screen-image"><img src="../assets/plc-servo.jpg" alt="Servo Control HMI: 원점 복귀, 위치 티칭, JOG 속도, 에러·경고 번호와 Error Reset 화면" width="721" height="545" loading="lazy"></div><figcaption><span>SCREEN 02</span><strong>Servo Control</strong><p>원점 복귀·위치 티칭·JOG, 현재 위치·속도와 에러·경고 번호 표시</p></figcaption></figure>
+      </div>
+
+      <div class="subsection-heading"><div><p class="section-index">TAG &amp; SIGNAL MAP</p><h3>화면 조작과 PLC 상태의 주소를 분리</h3></div><p>공통 주소표를 먼저 정의해 팀의 작업 경계를 맞췄습니다.</p></div>
+      <div class="mapping-grid">
+        <div class="mapping-table" role="table" aria-label="M 레지스터 할당">
+          <div class="mapping-row mapping-head" role="row"><span role="columnheader">영역</span><span role="columnheader">주소</span><span role="columnheader">용도</span></div>
+          <div class="mapping-row" role="row"><span role="cell">자동 · 수동</span><code role="cell">M0–M199</code><span role="cell">시퀀스·수동 동작 상태</span></div>
+          <div class="mapping-row highlight" role="row"><span role="cell">HMI 조작</span><code role="cell">M200–M299</code><span role="cell">HMI 버튼 입력 전용</span></div>
+          <div class="mapping-row highlight" role="row"><span role="cell">HMI 표시</span><code role="cell">M300–M399</code><span role="cell">PLC 상태 출력 전용</span></div>
+          <div class="mapping-row" role="row"><span role="cell">내부 · 서보</span><code role="cell">M400–M599</code><span role="cell">인터록·조건·서보 영역</span></div>
+        </div>
+        <div class="mapping-notes">
+          <div><span class="micro-label">DATA REGISTER</span><strong>D0–D49</strong><p>수량, Tact Time, 서보 상태·설정, 알람·에러 번호의 데이터 영역을 구분했습니다.</p></div>
+          <div><span class="micro-label">I / O</span><strong>X · Y</strong><p>MPS 입력 X00–X1F, 출력 Y20–Y5F와 서보 입력 X70~, 출력 Y70~를 분리했습니다.</p></div>
+          <div class="note"><strong>화면에 드러난 점검 정보</strong><p>Servo Control 화면에는 현재 위치·속도, 에러·경고 번호, Error Reset 조작을 배치했습니다. 화면 구성과 주소 설계를 보여 주는 범위이며, 안전 인터록의 현장 검증까지 수행했다고 주장하지 않습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="field" class="field-section" aria-labelledby="field-title">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-index">02 / FIELD TROUBLESHOOTING</p><h2 id="field-title">센서 출력 이상을 로그와 교체 시험으로 좁혀가기</h2><p>미국 제조 현장 · 이차전지 가스 검사장비 기술 지원 사례</p></div>
+        <div class="incident-top"><div><span class="micro-label">관찰된 현상</span><strong>측정값 65,535의 일시적 수신</strong><p>가스 검사 중 센서값이 유효 범위를 벗어난 최댓값으로 바뀌고 불필요한 NG 판정이 발생했습니다. 일부 채널에서는 센서 번호도 흔들렸습니다.</p></div><div><span class="micro-label">분석의 초점</span><strong>센서 단품인가, 통신 경로인가</strong><p>동일한 프로그램·펌웨어를 사용하는 다른 설비와 비교하고, 센서·보드·케이블·USB 경로·전원을 단계적으로 점검했습니다.</p></div></div>
+        <div class="investigation" aria-label="문제 분석 단계">
+          <div><span>01</span><strong>재현·비교</strong><p>발생 채널과 정상 채널을 비교하고 센서·보드를 교체해 동일 현상 여부 확인</p></div>
+          <div><span>02</span><strong>원시 데이터 확인</strong><p>오류 시점의 센싱 데이터를 HEX·ASCII로 기록해 65,535 값이 실제 수신됨을 확인</p></div>
+          <div><span>03</span><strong>임시 처리</strong><p>유효 범위를 벗어난 값은 직전 정상값으로 대체하고, 이전 값이 없으면 정의된 기본값 사용</p></div>
+          <div><span>04</span><strong>추가 검증 계획</strong><p>허브·전원 인가 구조와 통신 경로를 후속 시험 대상으로 남김</p></div>
+        </div>
+        <div class="incident-status"><span>검증 상태</span><p>8D 보고서 시점에는 근본 원인이 확정되지 않았습니다. 값 필터링은 운영 중 불필요한 NG를 줄이기 위한 <strong>임시 대응</strong>이며, 통신 환경에 대한 추가 검증이 계획돼 있었습니다.</p></div>
+        <p class="source-note">내부 8D 보고서의 기술 내용만 비식별화해 요약했습니다. 고객·설비 식별 정보와 보고서 원본은 게시하지 않았습니다.</p>
+      </div>
+    </section>
+
+    <section id="experience" class="section wrap" aria-labelledby="experience-title">
+      <div class="section-heading"><p class="section-index">03 / RELATED EXPERIENCE</p><h2 id="experience-title">설비 화면 밖에서도 이어진 신호·데이터 경험</h2><p>PLC/HMI에 직접 적용한 작업과 다른 프로젝트의 연관 경험을 구분했습니다.</p></div>
+      <div class="related-grid">
+        <article><span class="micro-label">EMBEDDED DISPLAY · TEAM PROJECT</span><h3>CAN 기반 계기판</h3><p>STM32 계기판 노드에서 CAN으로 받은 주행·주변 상태를 TFT 화면에 표시하고 SPI 공유 버스와 핀 구성을 정리했습니다.</p><a href="/#kickcan">기본 포트폴리오에서 보기 ↗</a></article>
+        <article><span class="micro-label">WEB BACKEND · 1 YEAR 7 MONTHS</span><h3>API와 데이터 연동</h3><p>5개 판매 채널과 사내 ERP의 예약·정산 데이터를 연동하고 MySQL 기반 백오피스와 엑셀 요금표 등록 자동화를 개발했습니다.</p><a href="/#career">경력 상세 보기 ↗</a></article>
+        <article><span class="micro-label">SENSOR STATE · TEAM PROJECT</span><h3>센서 입력과 상태 표시</h3><p>STM32에서 MQ-3 기준값 대비 변화량을 측정하고 시작·측정 신호, 상태별 LED 표시와 사전 예열 흐름을 다뤘습니다.</p><a href="/#umjoo">프로젝트 상세 보기 ↗</a></article>
+      </div>
+      <div class="career-strip"><div><span class="micro-label">FIELD</span><strong>엑서테크</strong><p>검사장비 기술 지원 · 6개월</p></div><div><span class="micro-label">BACKEND</span><strong>에어텔닷컴 그룹</strong><p>웹 백엔드 개발 · 1년 7개월</p></div><div><span class="micro-label">EDUCATION</span><strong>신구대학교</strong><p>IT소프트웨어학과 졸업 · 4.19 / 4.5</p></div></div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="section-index">CONTACT</p><h2 id="contact-title">신호와 상태를 정확히 보여 주는 화면을 만듭니다.</h2><p>HMI · 설비 소프트웨어 직무를 위한 별도 포트폴리오입니다.</p></div><div class="contact-links"><a href="mailto:cseeun98@gmail.com">cseeun98@gmail.com ↗</a><a href="../assets/choi-seeun-hmi-portfolio.pdf" download="최세은_HMI_포트폴리오.pdf">HMI 포트폴리오 PDF ↓</a><a href="../assets/choi-seeun-hmi-career.pdf" download="최세은_HMI_경력기술서.pdf">HMI 경력기술서 PDF ↓</a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© 최세은 · HMI 엔지니어 포트폴리오</span><a href="/">기본 포트폴리오로 돌아가기 ↑</a></div></footer>
+</body>
+</html>

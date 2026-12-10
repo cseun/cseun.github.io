@@ -137,6 +137,9 @@ a { color: var(--primary-ink); }
 .hero.hero-plain .hero-links .pdf-primary:hover, .hero.hero-plain .hero-links .pdf-primary:focus-visible { background: var(--primary); color: #fff; }
 .hero.hero-plain .hero-links .pdf-secondary:hover, .hero.hero-plain .hero-links .pdf-secondary:focus-visible { background: var(--primary-soft); }
 .hero.hero-plain .hero-links .pdf-primary:hover strong, .hero.hero-plain .hero-links .pdf-primary:focus-visible strong { color: #fff; text-decoration: none; }
+.portfolio-branch { display: flex; flex-wrap: wrap; gap: 9px; margin: 11px 0 0; color: var(--text-dim); font-size: 11.5px; }
+.portfolio-branch a { color: var(--primary-ink); font-weight: 700; text-underline-offset: 3px; }
+.portfolio-branch a:hover, .portfolio-branch a:focus-visible { text-decoration: underline; }
 .hero-links { align-items: center; }
 .hero.hero-plain .chip.blue { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-ink); }
 .hero.hero-plain .chip.green { background: var(--success-soft); border-color: var(--primary-line); color: var(--success-ink); }

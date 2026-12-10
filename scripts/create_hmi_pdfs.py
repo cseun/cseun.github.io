@@ -1,0 +1,179 @@
+"""Create HMI-focused portfolio and career PDFs without publishing internal reports."""
+from pathlib import Path
+import shutil
+
+from PIL import Image as PILImage
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'output' / 'pdf'
+OUT.mkdir(parents=True, exist_ok=True)
+W, H = A4
+L, R = 43, W - 43
+INK = '#17242E'
+MUTED = '#52636B'
+TEAL = '#0D6B62'
+LINE = '#D7E0E0'
+
+for key, filename in [('M', 'malgun.ttf'), ('MB', 'malgunbd.ttf')]:
+    if key not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont(key, 'C:/Windows/Fonts/' + filename))
+pdfmetrics.registerFontFamily('M', normal='M', bold='MB', italic='M', boldItalic='MB')
+
+
+class Document:
+    def __init__(self, filename, label):
+        self.path = OUT / filename
+        self.canvas = canvas.Canvas(str(self.path), pagesize=A4, pageCompression=1)
+        self.canvas.setTitle(f'최세은 | HMI {label}')
+        self.canvas.setAuthor('최세은')
+        self.label = label
+        self.page_no = 0
+        self.y = 0
+
+    def p(self, text, x=None, y=None, width=None, size=9, bold=False, color=INK, leading=None):
+        x = L if x is None else x
+        y = self.y if y is None else y
+        width = R - x if width is None else width
+        style = ParagraphStyle('body', fontName='MB' if bold else 'M', fontSize=size,
+                               leading=leading or size * 1.52, textColor=HexColor(color), wordWrap='CJK')
+        paragraph = __import__('reportlab.platypus', fromlist=['Paragraph']).Paragraph(text, style)
+        _, height = paragraph.wrap(width, 2000)
+        paragraph.drawOn(self.canvas, x, y - height)
+        return height
+
+    def rule(self, y=None, dark=False):
+        self.canvas.setStrokeColor(HexColor(INK if dark else LINE))
+        self.canvas.setLineWidth(.75 if dark else .45)
+        self.canvas.line(L, self.y if y is None else y, R, self.y if y is None else y)
+
+    def footer(self):
+        self.canvas.setFillColor(HexColor(MUTED))
+        self.canvas.setFont('M', 7.5)
+        self.canvas.drawString(L, 25, '최세은  ·  HMI 엔지니어')
+        self.canvas.drawRightString(R, 25, f'{self.page_no} / 2')
+
+    def page(self, title, eyebrow):
+        if self.page_no:
+            self.footer()
+            self.canvas.showPage()
+        self.page_no += 1
+        self.y = H - 44
+        self.y -= self.p(eyebrow, size=8, bold=True, color=TEAL) + 8
+        self.y -= self.p(title, size=22, bold=True, leading=29) + 11
+        self.rule(dark=True)
+        self.y -= 16
+
+    def section(self, title, description=None):
+        self.y -= self.p(title, size=12, bold=True) + 5
+        if description:
+            self.y -= self.p(description, size=8.3, color=MUTED) + 7
+        self.rule()
+        self.y -= 8
+
+    def paragraph(self, text, size=8.8, gap=11):
+        self.y -= self.p(text, size=size, leading=size * 1.55) + gap
+
+    def row(self, label, body, label_width=105):
+        h1 = self.p(label, L, self.y, label_width - 8, 8.4, True, TEAL)
+        h2 = self.p(body, L + label_width, self.y, R - L - label_width, 8.55, leading=12.8)
+        self.y -= max(h1, h2) + 9
+        self.rule()
+        self.y -= 6
+
+    def images(self, entries, height=156):
+        gap = 12
+        width = (R - L - gap) / len(entries)
+        for index, (filename, caption) in enumerate(entries):
+            x = L + index * (width + gap)
+            path = ROOT / 'assets' / filename
+            with PILImage.open(path) as image:
+                iw, ih = image.size
+            scale = min(width / iw, height / ih)
+            draw_w, draw_h = iw * scale, ih * scale
+            self.canvas.setFillColor(HexColor('#EDF2F0'))
+            self.canvas.rect(x, self.y - height, width, height, fill=1, stroke=0)
+            self.canvas.drawImage(str(path), x + (width - draw_w) / 2,
+                                  self.y - height + (height - draw_h) / 2,
+                                  draw_w, draw_h, preserveAspectRatio=True)
+            self.p(caption, x, self.y - height - 5, width, 7.7, color=MUTED)
+        self.y -= height + 33
+
+    def save(self, asset_name):
+        assert self.page_no == 2, self.page_no
+        assert self.y >= 45, f'{self.label} page 2 overflow: {self.y}'
+        self.footer()
+        self.canvas.save()
+        shutil.copy2(self.path, ROOT / 'assets' / asset_name)
+        return self.path
+
+
+def portfolio():
+    d = Document('choi-seeun-hmi-portfolio.pdf', '포트폴리오')
+    d.page('HMI 엔지니어 포트폴리오', 'CHOI SEEUN  /  PLC · HMI · FIELD TROUBLESHOOTING')
+    d.paragraph('PLC 신호의 용도와 쓰기 주체를 먼저 정하고, 조작·상태·오류를 현장에서 확인할 수 있는 화면으로 구성했습니다. 검사장비 기술 지원에서는 센서값과 원시 로그를 대조하며 이상 원인을 단계적으로 좁혔습니다.', 9.5, 16)
+    d.section('01  PLC · HMI | 2인 팀 프로젝트', 'MELSEC Q / MPS · GX Works2 · GT Designer3')
+    d.row('내 담당', '수동·자동 장비 제어와 HMI 화면 구성. 적재·배출 조작, 실린더 상태, 서보 점검 화면을 작업했습니다.')
+    d.row('공통 주소 기준', '팀 작업 전에 M0–M599를 동작·HMI·내부·서보 영역으로, D0–D49를 수량·시간·서보·설정·알람 데이터로 구분했습니다.')
+    d.row('쓰기 영역 분리', 'HMI 버튼 입력 M200–M299는 HMI가, 상태 표시 M300–M399는 PLC가 쓰도록 정의했습니다. MPS X00–X1F/Y20–Y5F와 서보 X70~/Y70~도 분리했습니다.')
+    d.images([('plc-manual.jpg', 'Manual Control · 적재·배출과 실린더 수동 조작'),
+              ('plc-servo.jpg', 'Servo Control · 위치·속도·오류·경고 표시')], height=177)
+    d.row('화면 점검 정보', '서보 화면에 원점 복귀, 위치 티칭, JOG 속도, 에러·경고 번호, Error Reset 조작을 배치했습니다.')
+    assert d.y >= 45, f'Portfolio page 1 overflow: {d.y}'
+
+    d.page('현장 이상을 데이터로 좁혀가기', 'FIELD CASE  /  SOURCE: ANONYMIZED INTERNAL 8D REPORT')
+    d.paragraph('이차전지 가스 검사 중 센서 출력이 일시적으로 65,535로 수신되며 불필요한 NG 판정이 발생했습니다. 일부 채널에서는 센서 번호도 흔들려 센서 단품과 통신 경로를 함께 점검했습니다.', 9.3, 17)
+    d.section('02  검사장비 센서 출력 이상 대응', '미국 제조 현장 · 엑서테크 검사장비 기술 지원')
+    d.row('비교·교체 시험', '동일 프로그램·펌웨어 사용 여부를 확인하고 센서, 보드, 케이블, USB 포트·허브, 전원 입력을 단계적으로 비교했습니다.')
+    d.row('원시값 확인', '오류 시점의 센싱 데이터를 HEX·ASCII로 기록해 65,535 값이 실제 수신됨을 확인했습니다.')
+    d.row('임시 처리', '유효 범위를 벗어난 값을 직전 정상값으로 대체하고 이전 값이 없으면 사전에 정의한 기본값을 사용하도록 한 임시 조치가 8D 보고서에 기록돼 있습니다.')
+    d.row('검증 상태', '보고서 시점에는 근본 원인이 확정되지 않았으며, 허브·전원 인가 구조와 통신 경로의 추가 검증이 계획돼 있었습니다.')
+    d.section('03  연관 경험')
+    d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN으로 받은 주행·주변 상태를 TFT 화면에 표시하고 SPI 공유 버스와 핀 구성을 정리했습니다.')
+    d.row('센서 상태', 'MQ-3 기준값 대비 변화량, 시작·측정 신호와 LED 상태 표시, 초기 구동 시 사전 예열 흐름을 다뤘습니다.')
+    d.row('데이터 연동', '웹 백엔드 개발 1년 7개월 동안 5개 판매 채널과 ERP의 예약·정산 데이터 및 MySQL 기반 백오피스를 다뤘습니다. PLC와 DB를 직접 연동한 사례는 아닙니다.')
+    d.paragraph('고객·설비 식별 정보와 8D 보고서 원본은 공개하지 않았습니다. 더 자세한 작업 화면: cseun.github.io/HMI/', 8, 0)
+    return d.save('choi-seeun-hmi-portfolio.pdf')
+
+
+def career():
+    d = Document('choi-seeun-hmi-career.pdf', '경력기술서')
+    d.page('경력기술서 | HMI 엔지니어', 'CHOI SEEUN  /  FIELD SOFTWARE · PLC · HMI')
+    d.paragraph('<b>총 경력 2년 1개월</b>  ·  검사장비 기술 지원 6개월  ·  웹 백엔드 개발 1년 7개월<br/>cseeun98@gmail.com  ·  github.com/cseun  ·  cseun.github.io/HMI/', 9, 16)
+    d.section('직무 요약')
+    d.paragraph('PLC·HMI 프로젝트에서 제어 주소 체계와 수동·자동 제어 화면을 구성했습니다. 미국 제조 현장에서는 C# 검사장비 셋업·테스트와 센서 출력·통신 이상 점검을 지원했습니다. 현장 데이터와 화면 상태를 연결하는 경험을 중심으로 정리했습니다.', 9, 17)
+    d.section('엑서테크 | 검사장비 기술 지원', '2025.04–07, 2025.12–2026.01 · 6개월 · 미국 현장 파견 2회')
+    d.row('주요 업무', '양산 전 이차전지 가스 검사장비의 C# 프로그램 셋업·테스트와 현장 유지보수 지원. 판정 로직과 로그를 대조해 센서·통신 이상에 따른 오판정 원인을 조사했습니다.')
+    d.row('이상 대응 사례', '센서 출력 65,535의 일시적 수신과 NG 판정 발생 시 센서·보드·케이블·USB 경로·전원을 단계적으로 점검했습니다. HEX·ASCII 로깅으로 오류값 수신을 확인했습니다.')
+    d.row('임시 조치·상태', '8D 보고서에는 유효 범위 밖의 값을 직전 정상값 또는 정의된 기본값으로 대체한 임시 처리와 후속 통신 환경 검증 계획이 기록돼 있습니다. 근본 원인은 당시 미확정이었습니다.')
+    d.row('문서화', '장애 사례를 증상·원인·조치 순서로 정리하고 현지 CS 인력용 로그 수집·점검 절차를 문서화했습니다.')
+    d.section('기술 기반')
+    d.row('설비·현장', 'MELSEC Q · GX Works2 · GT Designer3 · C# 검사장비 · 센서·통신 로그')
+    d.row('연관 경험', 'STM32 · CAN · SPI · PHP/Laravel · REST API · MySQL')
+    assert d.y >= 45, f'Career page 1 overflow: {d.y}'
+
+    d.page('PLC · HMI 프로젝트와 연관 경력', 'PROJECT EXPERIENCE  /  HMI FIRST')
+    d.section('PLC MPS | 수동·자동 제어와 HMI 화면', '2인 팀 프로젝트 · MELSEC Q / MPS · GX Works2 / GT Designer3')
+    d.row('담당', '수동·자동 장비 제어, 적재·배출 및 실린더 조작 화면, 서보 점검 화면 구성')
+    d.row('주소 정의', 'M0–M599를 자동·수동·HMI·내부·서보 영역으로 분리하고 D0–D49를 수량·시간·서보·설정·알람 데이터로 할당. HMI 버튼 M200–M299와 PLC 상태 표시 M300–M399의 쓰기 주체를 분리했습니다.')
+    d.row('화면 구성', 'Manual Control에 적재·배출과 실린더 조작을, Servo Control에 원점 복귀·위치 티칭·JOG·현재 위치·속도·에러·경고 번호와 Error Reset 조작을 배치했습니다.')
+    d.section('에어텔닷컴 그룹 | 웹 백엔드 개발', '2023.09–2025.03 · 1년 7개월 · 정규직')
+    d.row('담당', 'PHP/Laravel 기반 예약·판매 데이터 API와 채널별 정산 백오피스 개발')
+    d.row('성과', '5개 판매 채널과 사내 ERP의 예약·정산 데이터 연동. 엑셀 요금표 자동 파싱과 제휴사별 양식 다운로드로 반복 입력 업무를 줄였습니다.')
+    d.section('연관 프로젝트와 교육')
+    d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI 공유 버스 구성을 담당했습니다.')
+    d.row('센서 상태 제어', 'MQ-3 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 다뤘습니다.')
+    d.row('학력·교육', '신구대학교 IT소프트웨어학과 졸업(2025.02, 4.19/4.5) · AI융합 로봇 SW개발자 3기 수료(950시간, 2026.11)')
+    d.paragraph('실무 경력에서 PLC와 DB를 직접 연동한 경험으로 표현하지 않았습니다. 상세 화면 및 프로젝트 설명: cseun.github.io/HMI/', 8, 0)
+    return d.save('choi-seeun-hmi-career.pdf')
+
+
+if __name__ == '__main__':
+    print(portfolio())
+    print(career())

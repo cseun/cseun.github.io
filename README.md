@@ -60,6 +60,8 @@ AX 버전에는 채용보드 개인 프로젝트를 소개하며, 공개용 화�
 
 GitHub Pages로 서비스되는 정적 사이트입니다. 빌드 도구나 프레임워크 없이 HTML, CSS, JavaScript를 사용합니다.
 
+HMI 엔지니어 지원용 별도 페이지는 `/HMI/`에 있습니다. 기본 포트폴리오는 유지하며, HMI 페이지의 PDF 두 개는 `scripts/create_hmi_pdfs.py`로 생성합니다. 현장 8D 보고서의 고객·설비 식별 정보와 원본은 공개하지 않고 기술 대응만 비식별화해 요약했습니다.
+
 ```
 index.html      단일 페이지 본문
 styles.css      스타일
