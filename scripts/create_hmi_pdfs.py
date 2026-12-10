@@ -119,12 +119,15 @@ def portfolio():
     d.page('HMI 엔지니어 포트폴리오', 'CHOI SEEUN  /  PLC · HMI · FIELD TROUBLESHOOTING')
     d.paragraph('PLC 신호의 용도와 쓰기 주체를 먼저 정하고, 조작·상태·오류를 현장에서 확인할 수 있는 화면으로 구성했습니다. 검사장비 기술 지원에서는 센서값과 원시 로그를 대조하며 이상 원인을 단계적으로 좁혔습니다.', 9.5, 16)
     d.section('01  PLC · HMI | 2인 팀 프로젝트', 'MELSEC Q / MPS · GX Works2 · GT Designer3')
-    d.row('내 담당', '수동·자동 장비 제어와 HMI 화면 구성. 적재·배출 조작, 실린더 상태, 서보 점검 화면을 작업했습니다.')
-    d.row('공통 주소 기준', '팀 작업 전에 M0–M599를 동작·HMI·내부·서보 영역으로, D0–D49를 수량·시간·서보·설정·알람 데이터로 구분했습니다.')
+    d.row('내 담당', 'Manual·Servo Control HMI, M/D 주소 확정, 기본 자동·수동·램프 래더, 창고 비움 버튼 래더, 코드 병합.')
+    d.row('공통 주소 기준', '팀 작업 전에 M0–M599를 동작·HMI·내부·서보 영역으로, D0–D50+를 수량·시간·서보·설정·알람·창고 상태로 구분했습니다.')
     d.row('쓰기 영역 분리', 'HMI 버튼 입력 M200–M299는 HMI가, 상태 표시 M300–M399는 PLC가 쓰도록 정의했습니다. MPS X00–X1F/Y20–Y5F와 서보 X70~/Y70~도 분리했습니다.')
     d.images([('plc-manual.jpg', 'Manual Control · 적재·배출과 실린더 수동 조작'),
               ('plc-servo.jpg', 'Servo Control · 위치·속도·오류·경고 표시')], height=177)
     d.row('화면 점검 정보', '서보 화면에 원점 복귀, 위치 티칭, JOG 속도, 에러·경고 번호, Error Reset 조작을 배치했습니다.')
+    d.section('문제 분석 · 대응', 'PLC·HMI 기능 통합 과정에서 확인한 문제')
+    d.row('개인 담당', '코드 병합 과정에서 래더와 HMI의 주소 기준이 달라질 수 있어 공통 M/D 할당표를 확정하고 병합 시 신호 용도를 맞췄습니다.')
+    d.row('팀 문제 해결', '전원 직후 서보 기동 실패에는 초기 타이머 약 1초 지연을, HMI 수치 입력값과 제어값의 차이에는 스케일링 로직을 적용했습니다.')
     assert d.y >= 45, f'Portfolio page 1 overflow: {d.y}'
 
     d.page('현장 이상을 데이터로 좁혀가기', 'FIELD CASE  /  SOURCE: ANONYMIZED INTERNAL 8D REPORT')
@@ -160,9 +163,10 @@ def career():
 
     d.page('PLC · HMI 프로젝트와 연관 경력', 'PROJECT EXPERIENCE  /  HMI FIRST')
     d.section('PLC MPS | 수동·자동 제어와 HMI 화면', '2인 팀 프로젝트 · MELSEC Q / MPS · GX Works2 / GT Designer3')
-    d.row('담당', '수동·자동 장비 제어, 적재·배출 및 실린더 조작 화면, 서보 점검 화면 구성')
-    d.row('주소 정의', 'M0–M599를 자동·수동·HMI·내부·서보 영역으로 분리하고 D0–D49를 수량·시간·서보·설정·알람 데이터로 할당. HMI 버튼 M200–M299와 PLC 상태 표시 M300–M399의 쓰기 주체를 분리했습니다.')
+    d.row('담당', 'Manual·Servo Control HMI 제작, M/D 주소 확정, 기본 자동·수동·램프 래더, 창고 비움 버튼 래더, 코드 병합')
+    d.row('주소 정의', 'M0–M599를 자동·수동·HMI·내부·서보 영역으로 분리하고 D0–D50+를 수량·시간·서보·설정·알람·창고 상태로 할당. HMI 버튼 M200–M299와 PLC 상태 표시 M300–M399의 쓰기 주체를 분리했습니다.')
     d.row('화면 구성', 'Manual Control에 적재·배출과 실린더 조작을, Servo Control에 원점 복귀·위치 티칭·JOG·현재 위치·속도·에러·경고 번호와 Error Reset 조작을 배치했습니다.')
+    d.row('팀 분업', 'Main·Equipment Control 화면과 시퀀스·서보·비상정지 래더는 팀원이 담당했습니다. HMI↔PLC 연동 시험은 팀 작업으로 진행했습니다.')
     d.section('에어텔닷컴 그룹 | 웹 백엔드 개발', '2023.09–2025.03 · 1년 7개월 · 정규직')
     d.row('담당', 'PHP/Laravel 기반 예약·판매 데이터 API와 채널별 정산 백오피스 개발')
     d.row('성과', '5개 판매 채널과 사내 ERP의 예약·정산 데이터 연동. 엑셀 요금표 자동 파싱과 제휴사별 양식 다운로드로 반복 입력 업무를 줄였습니다.')
