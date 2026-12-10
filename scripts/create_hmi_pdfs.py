@@ -43,6 +43,7 @@ class Document:
         width = R - x if width is None else width
         style = ParagraphStyle('body', fontName='MB' if bold else 'M', fontSize=size,
                                leading=leading or size * 1.52, textColor=HexColor(color), wordWrap='CJK')
+        text = text.replace('습니다. ', '습니다.<br/>')
         paragraph = __import__('reportlab.platypus', fromlist=['Paragraph']).Paragraph(text, style)
         _, height = paragraph.wrap(width, 2000)
         paragraph.drawOn(self.canvas, x, y - height)
@@ -105,6 +106,40 @@ class Document:
             self.p(caption, x, self.y - height - 5, width, 7.7, color=MUTED)
         self.y -= height + 33
 
+    def block(self, name, sub, tagline, items):
+        """Toss-style: left company/project summary, right projects with headline and bullets."""
+        top = self.y
+        lw = 140
+        y = top - self.p(name, L, top, lw, 12, True, TEAL) - 3
+        for line in sub:
+            y -= self.p(line, L, y, lw, 7.9, color=MUTED, leading=11.4) + 1
+        y -= 9
+        y -= self.p(tagline, L, y, lw, 8.2, leading=12.6)
+        rx = L + 158
+        rw = R - rx
+        ry = top
+        for title, headline, bullets in items:
+            if headline:
+                c = self.canvas
+                c.setFillColor(HexColor('#8A949B'))
+                c.circle(rx + 4.6, ry - 6.2, 4.6, stroke=0, fill=1)
+                c.setFillColor(HexColor('#FFFFFF'))
+                p = c.beginPath()
+                p.moveTo(rx + 3.2, ry - 3.4)
+                p.lineTo(rx + 7.3, ry - 6.2)
+                p.lineTo(rx + 3.2, ry - 9.0)
+                p.close()
+                c.drawPath(p, stroke=0, fill=1)
+                ry -= self.p(headline, rx + 15, ry, rw - 15, 8.8, True) + 4
+            for label, text in bullets:
+                line = f'<font color="{MUTED}"><b>{label}</b></font>  {text}' if label else text
+                self.p('•', rx + 3, ry, 8, 8.5)
+                ry -= self.p(line, rx + 15, ry, rw - 15, 8.5, leading=12) + 2
+            ry -= 6
+        self.y = min(y, ry) - 1
+        self.rule()
+        self.y -= 8
+
     def save(self, asset_name):
         assert self.page_no == 2, self.page_no
         assert self.y >= 45, f'{self.label} page 2 overflow: {self.y}'
@@ -146,40 +181,63 @@ def portfolio():
     d.section('03  연관 경험')
     d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN으로 수신한 주행·차량 상태 데이터를 TFT 화면에 시각화하고, SPI 공유 버스 및 핀 구성을 체계화했습니다.')
     d.row('센서 상태', 'STM32로 MQ-3 센서의 기준값 대비 변화량을 측정하고, 사전 예열부터 시작·측정 신호 제어 및 상태별 LED 출력 로직을 구현했습니다.')
-    d.row('데이터 연동', '웹 백엔드 개발 1년 7개월 동안 7개 커머스 채널과 ERP의 예약·정산 데이터를 REST API·주기적 배치로 연동하고 MySQL 기반 백오피스를 개발했습니다.')
+    d.row('데이터 연동', '웹 백엔드 개발 1년 7개월 동안 7개 커머스 채널과 ERP의 예약·정산 데이터를 REST API·주기적 배치로 연동하고 MySQL 기반 백오피스를 개발했습니다. 제휴사별로 하던 정산을 하나의 제휴 정산 페이지로 통합하고, 제휴딜별 예약 판매 지표를 한눈에 볼 수 있게 했습니다.')
     d.paragraph('고객·설비 식별 정보와 8D 보고서 원본은 공개하지 않았습니다.', 8, 0)
     return d.save('choi-seeun-hmi-portfolio.pdf')
 
 
 def career():
     d = Document('choi-seeun-hmi-career.pdf', '경력기술서')
-    d.page('경력기술서 | HMI 엔지니어', 'CHOI SEEUN  /  FIELD SOFTWARE · PLC · HMI')
-    d.paragraph('<b>총 경력 2년 1개월</b>  ·  검사장비 기술 지원 6개월  ·  웹 백엔드 개발 1년 7개월<br/>cseeun98@gmail.com  ·  github.com/cseun  ·  cseun.github.io/HMI/', 9, 16)
+    d.page('경력기술서', 'CHOI SEEUN  /  FIELD SOFTWARE · PLC · HMI')
+    d.paragraph('<b>총 경력 2년 1개월</b>  ·  검사장비 기술 지원 6개월  ·  웹 백엔드 개발 1년 7개월<br/>cseeun98@gmail.com  ·  github.com/cseun  ·  cseun.github.io/HMI/', 9, 8)
     d.section('직무 요약')
-    d.paragraph('PLC·HMI 프로젝트에서 제어 주소 체계와 수동·자동 제어 화면을 구성했습니다. 미국 제조 현장에서는 C# 검사장비 셋업·테스트·코드 수정과 센서 출력·통신 이상 점검을 지원했습니다. 현장 데이터와 화면 상태를 연결하는 경험을 중심으로 정리했습니다.', 9, 17)
-    d.section('엑서테크 | 검사장비 기술 지원 · 프리랜서', '2025.04–2025.07 · 2025.12–2026.01 · 6개월 · 미국 현장 파견 2회')
-    d.row('주요 업무', '양산 전 이차전지 가스 검사장비의 C# 프로그램 셋업·테스트·코드 수정과 현장 유지보수 지원. 판정 로직과 로그를 대조해 센서·통신 이상에 따른 오판정 원인을 조사했습니다.')
-    d.row('값·이력 분석', '센서 제조사·버전을 확인해 데이터시트와 대조한 결과 센서가 출력할 수 없는 값임을 확인했고, 제조사 문의 결과 통신 오류로 보인다는 회신을 받았습니다. HEX/ASCII 통신 로그에서 오류값의 실제 수신을 확인했습니다. 프로그램·펌웨어 버전, 과거 유사 사례와 기존 점검 자료를 대조했습니다. 모니터링 결과 오류값은 약 10회 중 1회 꼴로 발생했고, 제품당 20회 검사 기준 1회, 많아도 2회 수준임을 파악해 책임자와 상부에 전달했습니다.')
-    d.row('순차 점검', '전원·보드·센서·케이블·USB 허브와 통신 경로를 순서대로 확인하고 결과를 기록했습니다.')
-    d.row('후속 시험·인계', '설비 가동 중 확인하지 못한 조건은 후속 시험으로 남겼습니다. 점검 경로와 후속 시험 방법을 책임자와 후임자에게 인계했습니다.')
-    d.section('기술 기반')
-    d.row('설비·현장', 'MELSEC Q · GX Works2 · GT Designer3 · C# 검사장비 · 센서·통신 로그')
-    d.row('연관 경험', 'STM32 · CAN · SPI · PHP/Laravel · REST API · MySQL')
+    d.row('PLC · HMI', 'MELSEC Q 시리즈 PLC로 MPS 장비의 금속·비금속 재질 분리 적재·배출 로직을 구현했습니다.')
+    d.row('미국 제조 현장', '이차전지 제조 현장에서 검사장비 C# 유지보수와 센서 오류값 원인 분석·대응, 이슈 정리, CS 서포트를 수행했습니다.')
+    d.row('여행사 ERP 백엔드', '7개 커머스 채널과 사내 ERP의 예약·정산 데이터를 연동하는 백엔드를 개발했습니다.')
+    d.section('실무 경력')
+    d.block('엑서테크', ['검사장비 기술 지원 · 프리랜서', '2025.04–2025.07', '2025.12–2026.01', '6개월 · 미국 현장 파견 2회'],
+            '이차전지 가스 검사장비 C# 지원 및 현장 트러블슈팅, 오류 정리, CS 서포트를 담당했습니다.',
+            [('검사장비 C# 지원', '양산 전 셋업 및 양산 중 현장 장비 대응', [
+                ('', 'C# 프로그램 셋업·테스트·코드 수정 및 현장 유지보수 지원'),
+                ('', '판정 로직과 로그를 대조해 오판정 원인 분석')]),
+             ('센서 오류값 대응', '센서 오류값 원인 분석 및 임시 조치', [
+                ('', '센서값이 유효 범위를 벗어나 NG 발생'),
+                ('', '데이터시트·이력 확인 및 제조사 문의로 통신 오류 가능성 파악'),
+                ('', '하드웨어부터 센서 통신까지 전 구간 점검·로그 분석으로 실제 수신 확인'),
+                ('', '발생 빈도 모니터링 후 책임자·상부 공유, 임시 처리 로직 적용 및 후속 시험 방법 인계')]),
+             ('현장 이슈 정리 및 CS 서포트', '현장 장애 사례 체계화 및 CS 서포트', [
+                ('', '분산된 장애 사례를 증상별 점검·조치 절차로 체계화'),
+                ('', '현장 CS 서포트 수행 및 인수인계용 대응 매뉴얼 작성')])])
+    d.block('에어텔닷컴 그룹', ['웹 백엔드 개발 · 정규직', '2023.09–2025.03', '1년 7개월 · 개발자로 재합류'],
+            '7개 커머스 채널과 사내 ERP의 예약·정산 데이터를 연동하고, 제휴 정산 페이지를 구축했습니다.',
+            [('채널·ERP 데이터 연동', '7개 커머스 채널·사내 ERP 데이터 연동', [
+                ('', 'PHP/Laravel 기반 예약·판매 데이터 API 및 채널별 정산 백오피스 개발'),
+                ('', '7개 커머스 채널과 사내 ERP를 REST API·주기적 배치로 연동')]),
+             ('제휴 정산 통합 및 판매 지표', '제휴 정산 페이지 통합과 판매 지표 구현', [
+                ('', '제휴사별 정산 업무를 하나의 제휴 정산 페이지로 통합'),
+                ('', '제휴딜별 예약·판매 지표를 한눈에 확인하도록 구현')]),
+             ('백오피스·요금표 자동화', '백오피스 구축과 반복 입력 업무 감소', [
+                ('', 'MySQL 기반 백오피스 구축 및 엑셀 요금표 파싱 기능 개발'),
+                ('', '반복 입력 업무 감소')])])
     assert d.y >= 45, f'Career page 1 overflow: {d.y}'
 
     d.page('PLC · HMI 프로젝트와 연관 경력', 'PROJECT EXPERIENCE  /  HMI FIRST')
-    d.section('PLC MPS | 수동·자동 제어와 HMI 화면', '2인 팀 프로젝트 · MELSEC Q / MPS · GX Works2 / GT Designer3')
-    d.row('구현 내용', 'Main·Equipment·Manual·Servo Control HMI와 기본 자동·수동·램프·창고 비움 래더를 구현하고 M/D 주소를 확정했습니다.')
-    d.row('주소 정의', 'M0~M599를 자동·수동·HMI·내부·서보 영역으로 분리하고 D0~D50+를 수량·시간·서보·설정·알람·창고 상태로 할당. HMI 버튼 M200~M299와 PLC 상태 표시 M300~M399의 쓰기 주체를 분리했습니다.')
-    d.row('화면 구성', 'Main에서 제어 화면을 연결하고 Equipment에서 동작 상태·창고 적재·작업 수량을 표시했습니다. Manual에는 실린더 조작을, Servo에는 원점 복귀·위치 티칭·JOG와 상태·에러 표시를 배치했습니다.')
-    d.section('에어텔닷컴 그룹 | 웹 백엔드 개발', '2023.09–2025.03 · 1년 7개월 · 정규직 · 개발자로 재합류')
-    d.row('담당', 'PHP/Laravel 기반 예약·판매 데이터 API와 채널별 정산 백오피스 개발')
-    d.row('성과', '7개 커머스 채널과 사내 ERP의 예약·정산 데이터를 REST API·주기적 배치로 연동했습니다. MySQL 기반 백오피스와 엑셀 요금표 파싱으로 반복 입력 업무를 줄였습니다.')
+    d.section('프로젝트')
+    d.block('PLC MPS', ['수동·자동 제어와 HMI 화면', '2인 팀 프로젝트', 'MELSEC Q / MPS', 'GX Works2 / GT Designer3'],
+            'HMI와 래더의 주소 기준을 먼저 확정해 수동·자동 제어와 화면 상태 표시를 구현했습니다.',
+            [('PLC·HMI 구현', '자동·수동 제어와 HMI 화면 구현', [
+                ('', 'Main·Equipment·Manual·Servo Control HMI와 기본 자동·수동·램프·창고 비움 래더 구현, M/D 주소 확정'),
+                ('', 'M0~M599 자동·수동·HMI·내부·서보 영역 분리, D0~D50+ 수량·시간·서보·설정·알람·창고 상태로 할당'),
+                ('', 'HMI 버튼 M200~M299와 PLC 상태 표시 M300~M399의 쓰기 주체 분리'),
+                ('', 'Manual 실린더 조작, Servo 원점 복귀·위치 티칭·JOG와 상태·에러 표시')])])
     d.section('연관 프로젝트와 교육')
     d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI 공유 버스 구성을 담당했습니다.')
     d.row('센서 상태 제어', 'MQ-3 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 다뤘습니다.')
     d.row('학력', '신구대학교 IT소프트웨어학과 졸업(2025.02, 4.19/4.5)')
     d.row('교육', '대한상공회의소 서울기술교육센터 · AI융합 로봇 SW개발자 3기 · 950시간 (2026.04–2026.11). PLC·STM32·CAN·ROS2 등 로봇 SW 실습 과정 수료. 과정 내용: AI·Python·OpenCV, C/C++·Linux, ROS·IoT·센서·모터·HMI, Cortex-M4 임베디드, PLC·산업용 네트워크')
+    d.section('기술 기반')
+    d.row('설비·현장', 'MELSEC Q · GX Works2 · GT Designer3 · C# 검사장비 · 센서·통신 로그')
+    d.row('연관 경험', 'STM32 · CAN · SPI · PHP/Laravel · REST API · MySQL')
     return d.save('choi-seeun-hmi-career.pdf')
 
 
