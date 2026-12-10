@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-27">
+  <link rel="stylesheet" href="style.css?v=20261210-28">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -147,7 +147,7 @@
         <div class="inspection-path" aria-labelledby="inspection-path-title">
           <span class="micro-label" id="inspection-path-title">INSPECTION PATH · 점검 경로</span>
           <ol class="path-steps">
-            <li><small>01</small><strong>측정값 65,535 확인</strong></li>
+            <li><small>01</small><strong>측정값 65,535 확인</strong><span>(모니터링 시작)</span></li>
             <li><small>02</small><strong>센서 제조사·버전 확인 및 데이터시트 대조</strong></li>
             <li><small>03</small><strong>제조사 문의</strong><span>통신 오류로 보인다는 회신</span></li>
             <li><small>04</small><strong>전원·보드·센서·케이블·USB 허브 점검</strong></li>
@@ -157,11 +157,12 @@
           </ol>
         </div>
         <div class="hold-rule">
+          <div class="hold-rule-section">
           <span class="micro-label">MONITORING · 원시 로그 대조와 발생 빈도</span>
           <!-- TODO(확인필요): "약 10회 중 1회"의 단위(제품 10개 / 검사 10회 등) -->
           <p>HEX/ASCII 원시 로그를 대조해 65,535가 실제로 수신됨을 확인했습니다. 모니터링 결과 이상값은 약 10회 중 1회 꼴로 발생했고, 제품당 20회 검사 기준 1회, 많아도 2회 수준임을 파악해 책임자와 상부에 전달했습니다.</p>
-        </div>
-        <div class="hold-rule">
+          </div>
+          <div class="hold-rule-section">
           <span class="micro-label">TEMPORARY HANDLING RULE · 임시 처리 규칙</span>
           <!-- TODO(확인필요): 최초 값(직전 값이 없는 경우)의 처리와 "5회 이상"이 연속 발생을 뜻하는지 사용자 재확인 예정 -->
           <table>
@@ -173,6 +174,7 @@
               <tr><td>65,535가 5회 이상 동일하게 나오면</td><td>NG 처리</td></tr>
             </tbody>
           </table>
+          </div>
         </div>
         <div class="investigation" aria-label="문제 분석 단계">
           <div><span>01</span><strong>이상값 확인 및 임시 기준 수립</strong><p>사양·원시 데이터로 65,535를 확인하고 직전값·기준값 대체 조건 정리</p></div>
