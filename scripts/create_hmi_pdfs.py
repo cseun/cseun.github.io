@@ -182,7 +182,7 @@ def career():
     d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI 공유 버스 구성을 담당했습니다.')
     d.row('센서 상태 제어', 'MQ-3 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 다뤘습니다.')
     d.row('학력', '신구대학교 IT소프트웨어학과 졸업(2025.02, 4.19/4.5)')
-    d.row('교육', '대한상공회의소 서울기술교육센터 · AI융합 로봇 SW개발자 3기 · 950시간 (2026.04–2026.11). PLC·STM32·CAN·ROS2 등 로봇 SW 실습 과정 수료')
+    d.row('교육', '대한상공회의소 서울기술교육센터 · AI융합 로봇 SW개발자 3기 · 950시간 (2026.04–2026.11). PLC·STM32·CAN·ROS2 등 로봇 SW 실습 과정 수료. 과정 내용: AI·Python·OpenCV, C/C++·Linux, ROS·IoT·센서·모터·HMI, Cortex-M4 임베디드, PLC·산업용 네트워크')
     return d.save('choi-seeun-hmi-career.pdf')
 
 
