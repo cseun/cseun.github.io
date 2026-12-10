@@ -174,7 +174,7 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 .career-item h3 small.tag-free{background:#e7eefb;border-color:#b3c8ee;color:#254f8f;font-weight:600}
 .career-item h3 small.tag-dev{background:var(--teal-soft);border-color:#90bfb2;color:var(--teal-dark);font-weight:600}
 /* temporary handling rule: timeline chart on wide screens, table on narrow ones */
-.rule-chart{display:block;width:100%;max-width:100%;height:auto;margin:4px auto 0;font-family:var(--sans)}
+.rule-chart{display:block;width:100%;max-width:880px;height:auto;margin:4px auto 0;font-family:var(--sans)}
 .rule-caption{margin:14px 0 0!important;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)!important;font-size:12px!important}
 .rule-table{display:none}
 @media(max-width:700px){.rule-chart{display:none}.rule-caption{margin-top:6px!important;padding-top:0;border-top:0;font-size:13px!important;line-height:1.85!important;color:#34454c!important}}
