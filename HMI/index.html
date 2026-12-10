@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-33">
+  <link rel="stylesheet" href="style.css?v=20261210-36">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -16,11 +16,10 @@
     <div class="wrap header-inner">
       <a class="brand" href="#main" aria-label="HMI 포트폴리오 맨 위로 이동"><span class="brand-mark">CS</span><span>최세은 <small>/ HMI PORTFOLIO</small></span></a>
       <nav aria-label="HMI 포트폴리오 메뉴">
+        <a href="#career">경력</a>
         <a href="#plc">PLC · HMI</a>
         <a href="#field">현장 대응</a>
-        <a href="#career">경력</a>
       </nav>
-      <div class="header-contact" aria-label="이메일과 GitHub"><a href="mailto:cseeun98@gmail.com">cseeun98@gmail.com</a><a href="https://github.com/cseun" target="_blank" rel="noopener noreferrer">github.com/cseun ↗</a></div>
     </div>
   </header>
 
@@ -37,11 +36,11 @@
             <div class="hero-credential"><img src="../assets/singgu-symbol.png" alt="" width="946" height="946"><p><strong>신구대학교 · IT소프트웨어학과 졸업</strong><span>3년제 · 2025년 졸업 · 학점 <b>4.19 / 4.5</b></span></p></div>
             <div class="hero-credential"><img src="../assets/kcci-symbol.png" alt="" width="200" height="200"><p><strong>AI융합 로봇 SW개발자 3기 수료</strong><span>대한상공회의소 서울기술교육센터 · 950시간</span></p></div>
           </div>
-          <p class="eyebrow">HMI ENGINEER PORTFOLIO <span>·</span> CHOI SEEUN</p>
           <div class="hero-actions">
             <a class="button button-primary" href="../assets/choi-seeun-hmi-portfolio.pdf?v=20261210-21" download="최세은_HMI_포트폴리오.pdf">포트폴리오 PDF ↓</a>
             <a class="button button-outline" href="../assets/choi-seeun-hmi-career.pdf?v=20261210-22" download="최세은_HMI_경력기술서.pdf">경력기술서 PDF ↓</a>
           </div>
+          <div class="hero-links" aria-label="이메일과 GitHub"><a href="mailto:cseeun98@gmail.com">cseeun98@gmail.com</a><a href="https://github.com/cseun" target="_blank" rel="noopener noreferrer">github.com/cseun ↗</a></div>
         </div>
       </div>
     </section>
@@ -140,7 +139,7 @@
     <section id="field" class="field-section" aria-labelledby="field-title">
       <div class="wrap">
         <div class="section-heading"><p class="section-index">02 / FIELD TROUBLESHOOTING</p><h2 id="field-title">원인을 찾는 과정을 다음 점검으로 이어가기</h2><p>미국 제조 현장 · 이차전지 가스 검사장비 기술 지원 사례</p></div>
-        <div class="incident-top"><div><span class="micro-label">관찰된 현상</span><strong>오류값의 일시적 수신</strong><p>가스 검사 중 센서값이 유효 범위를 벗어나 NG 판정이 발생했습니다. 센서 제조사와 버전을 확인해 해당 데이터시트와 대조한 결과, 센서가 출력할 수 없는 값이었습니다. 제조사에 문의했고 통신 오류로 보인다는 회신을 받았습니다.<!-- TODO(확인필요): 유효 범위 상한 수치 --></p></div><div><span class="micro-label">분석의 방향</span><strong>버전·과거 이력부터 점검 경로까지</strong><p>동일 설비의 프로그램·펌웨어 버전과 과거 유사 사례를 확인하고, 기존 점검 자료를 바탕으로 전원·보드·센서·케이블·USB 통신 경로를 순차적으로 살폈습니다. 오류 시점의 수신 데이터는 HEX·ASCII 원시 로그로 대조했습니다.</p></div></div>
+        <div class="incident-top"><div><span class="micro-label">관찰된 현상</span><strong>오류값의 일시적 수신</strong><p>가스 검사 중 센서값이 유효 범위를 벗어나 NG 판정이 발생했습니다. 센서 제조사와 버전을 확인해 해당 데이터시트와 대조한 결과, 센서가 출력할 수 없는 값이었습니다. 제조사에 문의했고 통신 오류로 보인다는 회신을 받았습니다.<!-- TODO(확인필요): 유효 범위 상한 수치 --></p></div><div><span class="micro-label">분석의 방향</span><strong>버전·과거 이력부터 점검 경로까지</strong><p>동일 설비의 프로그램·펌웨어 버전과 과거 유사 사례를 확인하고, 기존 점검 자료를 바탕으로 전원·보드·센서·케이블·USB 통신 경로를 순차적으로 살폈습니다. 오류 시점의 수신 데이터는 HEX/ASCII 원시 로그로 대조했습니다.</p></div></div>
         <div class="inspection-path" aria-labelledby="inspection-path-title">
           <span class="micro-label" id="inspection-path-title">INSPECTION PATH · 점검 경로</span>
           <ol class="path-steps">
@@ -157,7 +156,7 @@
           <div class="hold-rule-section">
           <span class="micro-label">MONITORING · 원시 로그 대조와 발생 빈도</span>
           <!-- TODO(확인필요): "약 10회 중 1회"의 단위(제품 10개 / 검사 10회 등) -->
-          <p>HEX/ASCII 원시 로그를 대조해 오류값이 실제로 수신됨을 확인했습니다. 모니터링 결과 이상값은 약 10회 중 1회 꼴로 발생했고, 제품당 20회 검사 기준 1회, 많아도 2회 수준임을 파악해 책임자와 상부에 전달했습니다.</p>
+          <p>HEX/ASCII 원시 로그를 대조해 오류값이 실제로 수신됨을 확인했습니다. 모니터링 결과 오류값은 약 10회 중 1회 꼴로 발생했고, 제품당 20회 검사 기준 1회, 많아도 2회 수준임을 파악해 책임자와 상부에 전달했습니다.</p>
           </div>
           <div class="hold-rule-section">
           <span class="micro-label">TEMPORARY HANDLING RULE · 임시 처리 규칙</span>
@@ -174,7 +173,7 @@
           </div>
         </div>
         <div class="investigation" aria-label="문제 분석 단계">
-          <div><span>01</span><strong>이상값 확인 및 임시 기준 수립</strong><p>사양·원시 데이터로 오류값을 확인하고 직전값·기준값 대체 조건 정리</p></div>
+          <div><span>01</span><strong>오류값 확인 및 임시 기준 수립</strong><p>사양·원시 데이터로 오류값을 확인하고 직전값·기준값 대체 조건 정리</p></div>
           <div><span>02</span><strong>버전·데이터시트 대조 및 제조사 문의</strong><p>센서 제조사·버전을 확인해 데이터시트와 대조하고, 유효 범위를 벗어난 값임을 확인해 제조사에 문의했습니다.</p></div>
           <div><span>03</span><strong>경로별 점검 및 기록</strong><p>전원·보드·센서·케이블·허브·USB를 점검하고 범위·결과 기록</p></div>
           <div><span>04</span><strong>후속 시험 및 점검 경로 인계</strong><p>미확인 조건의 후속 시험 방법과 점검 경로를 책임자·후임자에게 인계</p></div>

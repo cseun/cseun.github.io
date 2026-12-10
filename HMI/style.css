@@ -97,3 +97,8 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 .hero-copy{grid-row:1;align-self:center}
 .hero-copy .eyebrow{margin:0 0 10px}
 @media(max-width:650px){.hero-layout{grid-template-rows:auto auto}.hero-profile-photo{grid-row:1}.hero-copy{grid-row:2}}
+/* hero contact links beside the PDF buttons */
+.hero-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
+.hero-links a{display:inline-flex;align-items:center;min-height:36px;color:var(--teal);font:500 12.5px var(--mono)}
+.hero-links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.hero-links a{min-height:40px;font-size:12px}}
