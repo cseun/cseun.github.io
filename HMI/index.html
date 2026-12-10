@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-4">
+  <link rel="stylesheet" href="style.css?v=20261210-5">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -18,7 +18,7 @@
       <nav aria-label="HMI 포트폴리오 메뉴">
         <a href="#plc">PLC · HMI</a>
         <a href="#field">현장 대응</a>
-        <a href="#experience">경험</a>
+        <a href="#career">경력</a>
         <a class="contact-nav" href="#contact">연락처</a>
       </nav>
     </div>
@@ -27,17 +27,38 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-layout">
+        <img class="hero-profile-photo" src="../assets/profile.jpg?v=20261124" alt="최세은 프로필 사진" width="900" height="1200">
         <div class="hero-copy">
           <p class="eyebrow">HMI ENGINEER PORTFOLIO <span>·</span> CHOI SEEUN</p>
-          <h1 id="hero-title">설비의 신호를<br><em>화면과 동작</em>으로 연결합니다.</h1>
+          <h1 id="hero-title">최세은 <span>· HMI 엔지니어</span></h1>
+          <p class="hero-statement">설비의 신호를 화면과 동작으로 연결합니다.</p>
           <p class="hero-lede">PLC·HMI 프로젝트에서 제어 주소를 먼저 정의하고 수동 조작·서보 점검 화면을 구성했습니다. 제조 현장에서는 센서값과 로그를 대조하며 검사장비의 일시적 이상에 대응했습니다.</p>
-          <div class="hero-tags" aria-label="핵심 경험"><span>MELSEC Q · MPS</span><span>GX Works2 · GT Designer3</span><span>C# 검사장비 기술 지원</span></div>
+          <div class="hero-tags" aria-label="핵심 경험"><span>웹 백엔드 1년 7개월</span><span>검사장비 기술 지원 6개월</span></div>
+          <div class="hero-credentials" aria-label="학력 및 교육 요약">
+            <div class="hero-credential"><img src="../assets/singgu-symbol.png" alt="" width="946" height="946"><p><strong>신구대학교 · IT소프트웨어학과 졸업</strong><span>3년제 · 2025년 졸업 · 학점 <b>4.19 / 4.5</b></span></p></div>
+            <div class="hero-credential"><img src="../assets/kcci-symbol.png" alt="" width="200" height="200"><p><strong>AI융합 로봇 SW개발자 3기 수료</strong><span>대한상공회의소 서울기술교육센터 · 950시간</span></p></div>
+          </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#plc">PLC · HMI 작업 보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="../assets/choi-seeun-hmi-portfolio.pdf?v=20261210-3" download="최세은_HMI_포트폴리오.pdf">HMI 포트폴리오 PDF ↓</a>
             <a class="button button-outline" href="../assets/choi-seeun-hmi-career.pdf?v=20261210-3" download="최세은_HMI_경력기술서.pdf">HMI 경력기술서 PDF ↓</a>
           </div>
         </div>
-        <aside class="signal-card" aria-label="HMI 신호 흐름 요약">
+      </div>
+    </section>
+
+    <section id="career" class="career-section" aria-labelledby="career-title">
+      <div class="wrap">
+        <div class="section-heading career-heading"><div><p class="section-index">CAREER</p><h2 id="career-title">경력</h2></div><p>웹 백엔드와 검사장비 소프트웨어 경험</p></div>
+        <div class="career-list">
+          <article class="career-item"><div><span class="career-period">2025.04–07 · 2025.12–2026.01</span><h3>엑서테크 <small>프리랜서</small></h3><p>검사장비 기술 지원 · 6개월</p></div><div><strong>C# 검사장비 셋업·테스트와 현장 이상 대응</strong><p>미국 제조 현장 파견 2회 · 센서 출력과 통신 경로 점검, 점검 이력 및 후속 시험 인계</p></div></article>
+          <article class="career-item"><div><span class="career-period">2023.09–2025.03</span><h3>에어텔닷컴 그룹 <small>개발</small></h3><p>웹 백엔드 · 1년 7개월</p></div><div><strong>PHP / Laravel 기반 상품·주문·정산 데이터 처리</strong><p>5개 판매 채널과 사내 ERP 데이터 연동, MySQL 기반 백오피스 개발</p></div></article>
+          <article class="career-item"><div><span class="career-period">2017.12–2019.06</span><h3>마케팅하이랜즈 <small>비개발</small></h3><p>현지 파견 · 여행 운영 · 1년 7개월</p></div><div><strong>베트남 다낭 현지 파견 · 호텔 B2B 세일즈와 여행 운영</strong><p>예약·정산·고객 대응 및 호텔 협업 · 현 에어텔닷컴 그룹</p></div></article>
+        </div>
+        <p class="career-note">개발 경력은 웹 백엔드 1년 7개월입니다. 검사장비 기술 지원과 비개발 운영 경력은 각각 구분해 표기했습니다.</p>
+      </div>
+    </section>
+
+    <section class="signal-section" aria-label="HMI 신호 흐름 요약"><div class="wrap"><div class="signal-card">
           <div class="signal-card-head"><span class="status-dot"></span><span>SIGNAL FLOW</span><span>01 / 04</span></div>
           <div class="signal-flow">
             <div class="signal-node"><small>FIELD INPUT</small><strong>X 입력</strong><span>센서 · 버튼</span></div>
@@ -50,8 +71,7 @@
           <div class="signal-ledger"><span>PLC 상태 표시</span><code>M300–M399</code></div>
           <div class="signal-ledger"><span>알람·에러 데이터</span><code>D40–D49</code></div>
           <p>조작과 상태 표시의 주소 소유권을 나눠 화면과 PLC 로직의 작업 기준을 맞췄습니다.</p>
-        </aside>
-      </div>
+        </div></div>
     </section>
 
     <section class="overview" aria-label="포트폴리오 요약">
@@ -120,7 +140,6 @@
         <article><span class="micro-label">WEB BACKEND · 1 YEAR 7 MONTHS</span><h3>API와 데이터 연동</h3><p>5개 판매 채널과 사내 ERP의 예약·정산 데이터를 연동하고 MySQL 기반 백오피스와 엑셀 요금표 등록 자동화를 개발했습니다.</p></article>
         <article><span class="micro-label">SENSOR STATE · TEAM PROJECT</span><h3>센서 입력과 상태 표시</h3><p>STM32에서 MQ-3 기준값 대비 변화량을 측정하고 시작·측정 신호, 상태별 LED 표시와 사전 예열 흐름을 다뤘습니다.</p></article>
       </div>
-      <div class="career-strip"><div><span class="micro-label">FIELD</span><strong>엑서테크</strong><p>검사장비 기술 지원 · 6개월</p></div><div><span class="micro-label">BACKEND</span><strong>에어텔닷컴 그룹</strong><p>웹 백엔드 개발 · 1년 7개월</p></div><div><span class="micro-label">EDUCATION</span><strong>신구대학교</strong><p>IT소프트웨어학과 졸업 · 4.19 / 4.5</p></div></div>
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="section-index">CONTACT</p><h2 id="contact-title">신호와 상태를 정확히 보여 주는 화면을 만듭니다.</h2><p>HMI · 설비 소프트웨어 직무 포트폴리오</p></div><div class="contact-links"><a href="mailto:cseeun98@gmail.com">cseeun98@gmail.com ↗</a><a href="../assets/choi-seeun-hmi-portfolio.pdf?v=20261210-3" download="최세은_HMI_포트폴리오.pdf">HMI 포트폴리오 PDF ↓</a><a href="../assets/choi-seeun-hmi-career.pdf?v=20261210-3" download="최세은_HMI_경력기술서.pdf">HMI 경력기술서 PDF ↓</a></div></div></section>
