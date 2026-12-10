@@ -125,10 +125,9 @@ def portfolio():
     d.images([('plc-manual.jpg', 'Manual Control · 적재·배출과 실린더 수동 조작'),
               ('plc-servo.jpg', 'Servo Control · 위치·속도·오류·경고 표시')], height=177)
     d.row('태그 매핑 예시', 'HMI 조작 버튼 → M200–M299 · 서보 현재 위치·속도 → D20–D29 · 에러 번호 → D40–D49')
-    d.row('화면 점검 정보', '서보 화면에 원점 복귀, 위치 티칭, JOG 속도, 에러·경고 번호, Error Reset 조작을 배치했습니다.')
     d.section('문제 분석 · 대응', 'PLC·HMI 기능 통합 과정에서 확인한 문제')
-    d.row('개인 담당', '코드 병합 과정에서 래더와 HMI의 주소 기준이 달라질 수 있어 공통 M/D 할당표를 확정하고 병합 시 신호 용도를 맞췄습니다.')
-    d.row('팀 문제 해결', '전원 직후 서보 기동 실패에는 초기 타이머 약 1초 지연을, HMI 수치 입력값과 제어값의 차이에는 스케일링 로직을 적용했습니다.')
+    d.row('코드 병합', '래더와 HMI의 주소 기준이 달라질 수 있어 공통 M/D 할당표를 확정하고 병합 시 신호 용도를 맞췄습니다.')
+    d.row('서보·수치 문제', '전원 직후 서보 기동 실패에는 초기 타이머로 약 1초 지연을 적용했습니다. HMI 입력 숫자와 PLC 제어에 필요한 시간·속도 단위가 달라 D 레지스터 값을 스케일링했습니다.')
     assert d.y >= 45, f'Portfolio page 1 overflow: {d.y}'
 
     d.page('원인을 찾는 과정을 다음 점검으로', 'FIELD CASE  /  SOURCE: ANONYMIZED INTERNAL 8D REPORT')

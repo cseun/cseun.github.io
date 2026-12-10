@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261210-12">
+  <link rel="stylesheet" href="style.css?v=20261210-13">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -108,14 +108,13 @@
         <div class="mapping-notes">
           <div><span class="micro-label">DATA REGISTER</span><strong>D0–D50+</strong><p>수량 D0–9, Tact Time D10–19, 서보 상태 D20–29, 서보 설정 D30–39, 알람·에러 D40–49, 창고 상태 D50~로 구분했습니다.</p></div>
           <div><span class="micro-label">I / O</span><strong>X · Y</strong><p>MPS 입력 X00–X1F, 출력 Y20–Y5F와 서보 입력 X70~, 출력 Y70~를 분리했습니다.</p></div>
-          <div class="note"><strong>화면에 드러난 점검 정보</strong><p>Servo Control 화면에 현재 위치·속도, 에러·경고 번호와 Error Reset 조작을 한데 배치했습니다.</p></div>
         </div>
       </div>
       <div class="subsection-heading problem-heading"><div><p class="section-index">PROBLEM · ANALYSIS · RESPONSE</p><h3>문제 분석 · 대응</h3></div><p>기능 통합 과정에서 확인한 문제와 조치를 정리했습니다.</p></div>
       <div class="plc-problems">
-        <article><span class="micro-label">개인 담당 · 코드 병합</span><h4>주소 기준이 달라진 로직과 화면</h4><p>기능별로 나눠 작업한 래더와 HMI를 합칠 때 레지스터 기준을 통일해야 했습니다. M/D 주소표를 확정하고 코드 병합 시 신호 용도를 맞췄습니다.</p></article>
-        <article><span class="micro-label">팀 문제 해결 · 서보 기동</span><h4>전원 직후 서보 기동 실패</h4><p>전원 인가 직후 기동 명령이 들어가던 조건을 확인하고, 팀에서 초기 타이머로 약 1초 지연을 적용했습니다.</p></article>
-        <article><span class="micro-label">팀 문제 해결 · 수치 입력</span><h4>화면 입력값과 제어값의 단위 차이</h4><p>HMI Numerical Input의 D 레지스터 값을 가공 시간·JOG 속도에 그대로 쓰기 어려워 팀에서 스케일링 로직을 적용했습니다.</p></article>
+        <article><span class="micro-label">코드 병합</span><h4>주소 기준이 달라진 로직과 화면</h4><p>기능별로 나눠 작업한 래더와 HMI를 합칠 때 레지스터 기준을 통일해야 했습니다. M/D 주소표를 확정하고 코드 병합 시 신호 용도를 맞췄습니다.</p></article>
+        <article><span class="micro-label">서보 기동</span><h4>전원 직후 서보 기동 실패</h4><p>전원 인가 직후 기동 명령이 들어가던 조건을 확인하고, 초기 타이머로 약 1초 지연을 적용했습니다.</p></article>
+        <article><span class="micro-label">수치 입력</span><h4>화면 입력값과 제어값의 단위 차이</h4><p>HMI에 입력한 숫자와 PLC 제어에 필요한 가공 시간·JOG 속도의 단위가 달라, D 레지스터 값을 제어 단위로 바꾸는 스케일링 로직을 적용했습니다.</p></article>
       </div>
     </section>
 
