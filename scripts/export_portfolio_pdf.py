@@ -150,7 +150,7 @@ def decorate(c, doc):
     c.setStrokeColor(LINE)
     c.setLineWidth(.5)
     c.line(36, 35, PAGE_W - 36, 35)
-    c.drawString(36, 23, '최세은 · 로봇 시스템 개발자')
+    c.drawString(36, 23, '최세은 · 개발자')
     c.drawCentredString(PAGE_W / 2, 23, 'cseun.github.io')
     c.linkURL(SITE, (PAGE_W / 2 - 42, 20, PAGE_W / 2 + 42, 32), relative=0)
     c.drawRightString(PAGE_W - 36, 23, f'{doc.page:02d} / {len(TITLES):02d}')
@@ -197,7 +197,7 @@ def build():
 
     # 01 - Profile and factual career history.
     hero = find(TREE, 'hero-content')[0]
-    profile = [p('ROBOTICS SOFTWARE PORTFOLIO', 'label'), p('최세은', 'name'), p('로봇 시스템 개발자', 'heading'), p(hero.xpath('./p')[1]), p('웹 백엔드 1년 7개월 · 장비 S/W 및 현장 대응 경험', 'small')]
+    profile = [p('SOFTWARE PORTFOLIO', 'label'), p('최세은', 'name'), p('개발자', 'heading'), p(hero.xpath('./p')[1]), p('웹 백엔드 1년 7개월 · 장비 S/W 및 현장 대응 경험', 'small')]
     profile += [link(plain(a), a.get('href')) for a in find(hero, 'hero-links')[0].xpath('./a') if not a.get('download')]
     story.append(columns([image('assets/profile.jpg', 92, 124)], profile, .22))
     gap(14)
@@ -269,8 +269,6 @@ def build():
     gap(12)
     add(paragraphs(find(fms, 'fms-presentation-detail')[0]))
     gap(12)
-    ongoing = find(fms, 'fms-ongoing')[0]
-    story.append(card([p('진행 중 · AI 기반 충돌 모니터링·예측', 'label')] + [p(x) for x in ongoing.xpath('./p')], fill=colors.HexColor('#FFF5DF')))
 
     # 05 - Representative slides retain visual evidence and live links.
     new_page()
@@ -358,7 +356,7 @@ def build():
     add([link('협업 환경과 연동 화면 · 웹에서 크게 보기', SITE + '#collaboration')])
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(str(OUTPUT), pagesize=A4, rightMargin=36, leftMargin=36, topMargin=58, bottomMargin=48, title='최세은 | 로봇 시스템 개발자 포트폴리오', author='최세은', subject='FMS AI · React · STM32/CAN · PLC', pageCompression=1)
+    doc = SimpleDocTemplate(str(OUTPUT), pagesize=A4, rightMargin=36, leftMargin=36, topMargin=58, bottomMargin=48, title='최세은 | 개발자 포트폴리오', author='최세은', subject='FMS AI · React · STM32/CAN · PLC', pageCompression=1)
     doc.build(story, onFirstPage=decorate, onLaterPages=decorate)
     from pypdf import PdfReader
     reader = PdfReader(OUTPUT)

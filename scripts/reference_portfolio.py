@@ -52,7 +52,7 @@ class Editorial(Book):
         self.text(body,x+8,yy,w-16,8.3,leading=12.5)
 
 def portfolio():
-    b=Editorial('choi-seeun-portfolio.pdf',5,'ROBOTICS PORTFOLIO')
+    b=Editorial('choi-seeun-portfolio.pdf',6,'SYSTEM & WORKFLOW PORTFOLIO')
     b.page('PROFILE / SKILLS')
     x=204; w=W-x-38
     b.c.setStrokeColor(HexColor(COLORS[BLUE])); b.c.setLineWidth(.6); b.c.line(187,70,187,H-70)
@@ -60,15 +60,15 @@ def portfolio():
     y=568
     for title,body in [
         ('연락처','<b>이메일</b><br/>cseeun98@gmail.com<br/><br/><b>GitHub</b><br/>github.com/cseun'),
-        ('학력','<b>신구대학교</b><br/>IT소프트웨어학과 · 3년제<br/>2025년 졸업<br/><b>학점 4.18 / 4.5</b>'),
+        ('학력','<b>신구대학교</b><br/>IT소프트웨어학과 · 3년제<br/>2025년 졸업<br/><b>학점 4.19 / 4.5</b>'),
         ('주요 경력','<b>에어텔닷컴 그룹</b><br/>웹 백엔드 · 1년 7개월<br/>2023.09 - 2025.03<br/><br/><b>엑서테크 프리랜서</b><br/>검사장비 S/W · 현장 대응<br/>2025.04 - 2026.01'),
-        ('전문 교육','<b>AI융합 로봇 SW개발자 3기</b><br/>대한상공회의소<br/>서울기술교육센터 · 진행 중')]:
+        ('전문 교육','<b>AI융합 로봇 SW개발자 3기</b><br/>대한상공회의소<br/>서울기술교육센터 · 수료 (950시간)')]:
         y=b.text(title,38,y,135,10,BLUE,True)-5; b.line(y,38,135); y-=9
         y=b.text(body,38,y,135,8.5,leading=13)-21
-    b.text('ROBOTICS SOFTWARE PORTFOLIO',x,756,w,8,ACCENT,True)
+    b.text('SYSTEM & WORKFLOW PORTFOLIO',x,756,w,8,ACCENT,True)
     b.text('최세은',x,733,w,33,bold=True,leading=42)
-    b.text('로봇 시스템 개발자',x,684,w,12,BLUE,True)
-    b.text('웹 백엔드와 현장 장비 경험을 바탕으로<br/>로봇 제어와 관제 소프트웨어를 개발합니다.',x,656,w-12,9,bold=True)
+    b.text('개발자',x,684,w,12,BLUE,True)
+    b.text('문제를 정리하고,<br/>필요한 시스템을 만듭니다.',x,656,w-12,9,bold=True)
     b.qr('https://github.com/cseun',W-89,736,'GitHub 저장소',43)
     b.text('주요 분야  FMS UI / AI 경로 판단 / 장치 제어',x,604,w,9,bold=True)
     b.line(584,x,w)
@@ -78,7 +78,7 @@ def portfolio():
     y=493
     skills=[
         ('01','웹 백엔드 개발','PHP · Laravel · 커머스 연동 · ERP','상품·주문·정산 데이터 처리<br/>커머스 채널 상품 연동과 내부 ERP 유지보수'),
-        ('02','FMS 관제 UI·프론트엔드','Figma · React · Claude AI · ChatGPT','관제 화면 설계와 React 프론트엔드 구현<br/>AI 도구로 구성한 화면·코드 검토 및 통합'),
+        ('02','다중 로봇 FMS 관제 UI·프론트엔드','Figma AI · Claude · ChatGPT · React · WebSocket','AI 도구를 활용한 관제 UI 설계와 React 구현<br/>WebSocket 기반 시뮬레이션 위치·경로 표시'),
         ('03','AI 모델 비교·경로 생성','LLM · Iterative · 경로 평가','모델·입력 조건별 도착률·경로·응답 시간 비교<br/>최단 경로 생성과 시뮬레이션 주행 반영'),
         ('04','임베디드·산업 장치 제어','STM32 · CAN · PLC · HMI','차량 상태 표시와 조명·부저 출력<br/>수동·자동 운전과 HMI 조작·상태 화면 구성')]
     for n,title,tech,body in skills:
@@ -91,45 +91,58 @@ def portfolio():
     b.line(y,x,w); b.text('협업 도구',x,y-10,w,9,bold=True)
     b.text('Git / GitHub / Jira / Confluence / Slack',x,y-29,w,8.5,BLUE)
 
-    y=b.title('02 / PROJECTS','AI 융합 다중 로봇 물류','AX MULTI-ROBOT LOGISTICS  |  팀 E1I6 · 7명 · 담당 FMS AI')
+    y=b.title('02 / PROJECTS','AI 융합 다중 로봇 물류','AX MULTI-ROBOT LOGISTICS  |  팀 E1I6 · 7명 · FMS AI 담당')
     y=b.text('프로젝트 목표',38,y,W-76,8,ACCENT,True)-5
-    y=b.text('주문에 따라 여러 TurtleBot이 물품을 운반하도록 관제하고, 이동 중 상황 판단과 경로 생성을 AI로 확장하는 물류 자동화 시스템입니다.',38,y,W-76,9)-13
-    b.text('주문부터 이동·작업까지',38,y,245,11,bold=True)
-    b.text('담당 역할',309,y,245,11,bold=True); y-=25
-    for i,(title,desc) in enumerate([('FMS','주문·배차·경로 관제'),('AMR','자율주행·물품 이동'),('작업 장치','물품 적재·하역')]):
-        xx=38+i*83
-        b.rect(xx,y,77,66,'#F8EFF1' if i==0 else '#FFFFFF',ACCENT if i==0 else LINE)
-        b.text(('담당<br/>' if i==0 else '')+'<b>'+title+'</b><br/>'+desc,xx+6,y-9,65,8.3)
-    b.band('01 · UI 설계 및 React 구현','Figma·Claude AI로 설계하고 ChatGPT·Figma를 활용해 프론트엔드를 구현·통합했습니다.',309,y,248,59)
-    b.band('02 · AI 모델 선정·경로 생성','조건별 모델 비교와 최단 경로 주행을 구현했습니다. 충돌 모니터링·예측은 진행 중입니다.',309,y-65,248,59,'#F8EFF1')
-    b.text('주문·배차 → 경로 생성 → 이동 → 작업',38,y-75,249,8,MUTED)
-    b.text('팀원 담당: ROS 2 / MQTT 연동,<br/>A* 탐색 알고리즘 및 예외 처리',38,y-95,249,8,MUTED)
-    y-=132; b.line(y); y-=12
-    y=b.text('시연 · 관제 화면',38,y,W-76,12,bold=True)-10
-    b.image('fms-dashboard.png',38,y,250,101)
-    b.image('fms-dashboard-live.png',307,y,250,101)
-    b.qr('https://youtu.be/HqL8_q4xefw',510,y-5,'시연 영상',40)
-    y-=108
-    b.text('<b>Figma 관제 화면 설계</b>',38,y,250,8.5)
-    b.text('<b>FMS 웹 관제 대시보드</b>',307,y,250,8.5)
-    y-=22; b.line(y); y-=11
-    y=b.text('담당 업무',38,y,W-76,11,ACCENT,True)-9
-    b.rect(38,y,W-76,18,BLUE); b.text('구현 완료 · 화면 구현 / 모델 비교 / 최단 경로 주행',44,y-3,W-88,8,'#FFFFFF',True); y-=25
-    cw=(W-96)/3
-    for i,(t,d) in enumerate([('01  관제 UI·React','화면 설계와 프론트엔드 구현·통합. AI 도구로 작성한 코드 검토.'),
-                             ('02  모델·입력 비교','7개 모델 × 2개 입력 × 84쌍 × 5회 반복, 총 5,880회 테스트.'),
-                             ('03  경로 생성·주행','Iterative 선택에 연결 검증·재방문 제한을 적용하고 주행에 반영.')]):
-        b.band(t,d,38+i*(cw+10),y,cw,65)
-    y-=74
-    b.rect(38,y,W-76,18,ACCENT); b.text('진행 중 · AI 충돌 모니터링·예측 / 최적 경로 확장',44,y-3,W-88,8,'#FFFFFF',True); y-=25
-    b.band('최적 경로가 필요한 이유','여러 로봇이 통로를 함께 사용하므로 이동 거리뿐 아니라 충돌 위험·대기 시간·하드웨어·주행 환경을 고려해 안전하고 효율적인 경로를 선택하는 것이 목표입니다.',38,y,W-76,52,'#F8EFF1')
+    y=b.text('주문에 따라 여러 TurtleBot이 물품을 운반하도록 관제하고, 이동 중 상황 판단과 경로 생성을 AI로 확장하는 물류 자동화 시스템입니다.',38,y,W-76,9)-16
+    half=(W-86)/2
+    b.band('V3 정적 시험 · 도착률','<b>84/84회 · 100%</b><br/>최종 채택 모델 Kev 0.8B',38,y,half,62)
+    b.band('V3 정적 시험 · 최단 거리 일치율','<b>61/84회 · 72.6%</b><br/>같은 V3의 기존 입력 57.1% → 최종 입력 72.6%',48+half,y,half,62,'#F8EFF1')
+    y-=77
+    b.band('개인 담당 · 관제 UI와 LLM 경로 판단',
+           'AI 도구로 관제 화면을 설계하고 React·WebSocket으로 로봇 위치와 경로를 표시했습니다.<br/>ROS 2·Zenoh 환경을 파악해 Gateway를 구현하고, LLM의 다음 노드 선택·코드 검증·시뮬레이션 주행을 연결했습니다.',
+           38,y,W-76,88)
+    y-=101
+    y=b.text('관제 화면과 시뮬레이션',38,y,W-76,11,bold=True)-9
+    b.image('fms-dashboard.png',38,y,half,154)
+    b.image('fms-dashboard-live.png',48+half,y,half,154)
+    y-=160
+    b.text('Figma 관제 화면 설계',38,y,half,8.5,BLUE,True)
+    b.text('FMS 웹 관제 대시보드',48+half,y,half,8.5,BLUE,True)
+    y-=26; b.line(y); y-=14
+    y=b.text('검증 기준',38,y,W-76,9,ACCENT,True)-5
+    y=b.text('목표 도착을 우선 확인하고, A* 경로와 AI 경로의 저장된 간선 가중치 합이 같으면 최단 거리 일치로 평가했습니다. 로봇 측 연동과 A*·예외 처리는 팀원 담당입니다.',38,y,W-76,8.6,leading=13)-14
+    y=b.link('Figma 설계 보기','https://www.figma.com/make/z7YojOyW17K9Ld52J3RrW2/E1I6---AX-Multi-Robot-Logistics-FMS-Dashboard-Wireframe',y)
+    b.link('핵심 기능 시연 영상','https://youtu.be/HqL8_q4xefw',y)
+
+    y=b.title('02 / FMS AI','LLM 경로 판단 · 단계별 시험','장비 비교 → 모델 비교 → 다음 노드 선택 → 최종 입력 조건')
+    b.band('V0 · 실행 장비',
+           '공통 유효 모델 4종: qwen3:0.6b · llama3.2:3b · qwen3:4b · gemma3:4b<br/><b>정답 경로 일치</b> PC 40/100 (40%) · Jetson 35/100 (35%)<br/><b>경로 생성 응답</b> Jetson이 동일 모델 PC 대비 약 6~9배<br/>결론: 이후 시험 장비로 PC 선택',
+           38,y,half,178)
+    b.band('V1 · 모델 성능',
+           '생성형 전체 경로 직접 생성과 결정형 최단 후보 선택을 별도로 시험했습니다.<br/><b>생성형 최고</b> gemma3 12B · 최단 거리 일치 15/25 (60%) · 1.28초<br/><b>결정형 최고</b> Kev 4B · 최단 후보 선택 215/250 (86%) · 약 0.63초<br/>생성형 PC 유효 경로 144/250 (57.6%); 지도 밖 간선 88/250회',
+           48+half,y,half,178,'#F8EFF1')
+    y-=190
+    b.band('V2 · 선택 방식',
+           '다음 노드 후보를 제한하고 코드로 연결성과 재방문을 검증했습니다.<br/>Kev 0.8B + 인접 정보: <b>도착 420/420 (100%)</b><br/>최단 거리 일치 220/420 (52.4%)<br/>경로 생성 시간 중앙값 0.409초',
+           38,y,half,151,'#F8EFF1')
+    b.band('V3 · 최종 입력 조건',
+           'Kev 0.8B + 필수 정보·직선거리: <b>도착 84/84 (100%)</b><br/>최단 거리 일치 61/84 (72.6%)<br/>경로 생성 시간 중앙값 0.29초<br/>같은 V3의 기존 입력 57.1% → 최종 입력 72.6%',
+           48+half,y,half,151)
+    y-=169
+    b.band('최종 모델 선택',
+           'Kev 4B는 최단 거리 일치 74/84 (88.1%)로 높았지만 경로 생성 중앙값 0.61초·모델 크기 9.50GB였습니다. 두 모델의 도착률이 같아 속도와 크기를 고려해 Kev 0.8B(0.29초·1.84GB)를 채택했습니다.',
+           38,y,W-76,66,'#F8EFF1')
+    y-=80
+    y=b.text('지표 해석',38,y,W-76,9,ACCENT,True)-5
+    y=b.text('V0는 기준 경로와 노드 순서 일치, V1은 완성된 경로의 유효성·최단 거리와 후보 선택, V2·V3는 다음 노드를 반복 선택한 전체 경로의 도착과 최단 거리를 측정했습니다. 단계별 지도와 과제가 달라 하나의 개선율로 연결하지 않습니다.',38,y,W-76,8.5,leading=13)-13
+    b.link('모델별 시험 조건과 상세 결과',SITE+'#fms-stage-results-title',y)
 
     y=b.title('02 / PROJECTS','이전 프로젝트','임베디드 계기판, 안전 앱, 센서 데모와 PLC 제어 프로젝트입니다.')
     projects=[
-        ('kickcan-real-card.jpg','01 / EMBEDDED','CAN 기반 RC카 계기판','개인 담당 · Node 2 | STM32 · CAN · SPI','CAN 수신 ID·형식·길이 검증 및 상태 갱신<br/>TFT 2대·CLCD 표시, 조명·부저 출력<br/>SPI 공유·개별 CS 제어와 핀맵·배선 구성','https://github.com/kick-can/Node_2'),
-        ('safekick-app-flow.png','02 / APP & DEVICE','SafeKick 안전 앱','React Native · Expo · HTTP · SSE','가입·면허·QR·셀피 인증·안전 점검 화면 구현<br/>HTTP 결과와 SSE 상태를 앱에 표시<br/>데모 장치 지원 및 제출 영상 기획·편집','https://github.com/safe-kick/safe-kick-app'),
-        ('umjoo-case.jpg','03 / SENSOR & PROTOTYPE','음주 측정 데모와 시제품','개인 담당 · STM32 데모 · Fusion 360','MQ-3 기준값 변화와 버튼·LED·부저 연동<br/>실측 기반 케이스·센서 홀더 모델링·3D 출력<br/>얼굴 인식·실제 하드웨어 최종 통합은 팀원 담당','https://github.com/Umjoo-Cut/StmDemo'),
-        ('plc-manual.jpg','04 / FACTORY AUTOMATION','PLC 수동·자동 제어와 HMI','MELSEC Q · GX Works2 · GT Designer3','수동 입출고·실린더·서보 동작 확인<br/>자동 운전 시퀀스 구성<br/>서보 원점 복귀·위치 티칭·JOG 점검',SITE+'#plc')]
+        ('kickcan-real-card.jpg','01 / EMBEDDED','CAN 기반 RC카 계기판','개인 담당 · Node 2 | STM32 · CAN · SPI','ICD 기반 수신 명령·데이터 타입·출력 대상 정의<br/>CAN 프레임 ID·형식·길이 검증 및 상태 갱신<br/>TFT 2대·CLCD·조명·부저 출력 매핑<br/>SPI 공유·개별 CS 제어, 핀맵·배선 구성','https://github.com/kick-can/Node_2'),
+        ('safekick-app-flow.png','02 / APP & DEVICE','SafeKick 안전 앱','React Native · Expo · HTTP · SSE','가입·면허·QR·셀피 인증·안전 점검 화면 구현<br/>Claude·Figma AI·Codex로 코드 검토·통합 / HTTP·SSE 연동<br/>데모 장치 지원 및 제출 영상 기획·편집','https://github.com/safe-kick/safe-kick-app'),
+        ('umjoo-case.jpg','03 / SENSOR & PROTOTYPE','음주 측정 데모와 시제품','개인 담당 · STM32 데모 · Fusion 360','MQ-3 데이터시트 AI 분석·초기 구동 시 사전 예열<br/>상태 머신 설계·시작/측정 신호·LED 전환<br/>Fusion 360 실측 케이스·센서 거치대 및 STL 출력<br/>얼굴 인식·실제 하드웨어 최종 통합은 팀원 담당','https://github.com/Umjoo-Cut/StmDemo'),
+        ('plc-manual.jpg','04 / FACTORY AUTOMATION','PLC 수동·자동 제어와 HMI','2인 팀 · MELSEC Q · GX Works2 · GT Designer3','팀 공통 M/D·I/O 주소 범위와 HMI·PLC 쓰기 주체 정의<br/>수동 입출고·실린더·서보 동작 확인<br/>자동 운전 시퀀스 구성<br/>서보 원점 복귀·위치 티칭·JOG 점검',SITE+'#plc')]
     for file,k,t,tech,body,url in projects:
         b.image(file,38,y,132,111)
         b.text(k,182,y,320,7,BLUE,True)
@@ -142,33 +155,28 @@ def portfolio():
 
     y=b.title('02 / PROJECTS','문제 해결','직접 수행한 비교 실험과 구현 과정에서의 판단을 정리했습니다.')
     cases=[
-        ('01 / LLM · 평가 기준','비교 기준 수립',[
-            ('문제','모델이 생성한 경로를 평가할 최단 경로 기준과 모델 선택 우선순위가 필요했습니다.'),
-            ('접근','논문의 Dijkstra·A* 비교 결과를 검토하고, 단일 목적지·좌표 정보가 있는 프로젝트 조건에 맞춰 A*를 평가 기준으로 선정했습니다.'),
-            ('기준','도착률을 우선 확인하고 A* 최단 비용 일치율과 응답 시간을 함께 비교했습니다.')]),
-        ('02 / LLM · 경로 선택','입력·선택 방식 비교',[
-            ('대상','전체 경로를 한 번에 생성하는 Direct 방식에서 성능이 좋았던 3개 모델을 선정하고, 같은 출발·도착 10쌍으로 비교했습니다.'),
-            ('조건','<b>입력 정보 2종</b>: 전체 경로 정보만 / 인접 노드 정보도 추가<br/><b>생성 방식 3종</b><br/>① 전체 경로를 한 번에 생성<br/>② 프롬프트로 가까운 노드를 하나씩 추출하도록 요청<br/>③ 코드가 모델을 반복 호출해 바로 다음 이동 노드를 선택'),
-            ('결과','입력 2종 × 생성 방식 3종 = 6조건을 비교했습니다. <b>인접 정보 추가 + 코드 반복 호출</b> 방식에서 30회(3개 모델 × 10쌍) 중 28회 도착했습니다.')]),
-        ('03 / LLM · 모델 선정','도착 안정성 우선',[
-            ('대상','<b>모델 7종</b><br/>Gemma 3 12B · DeepSeek Coder 6.7B · Phi-4 14B<br/>Kev 0.8B · Kev 4B · Laya · Laya multilingual'),
-            ('조건','<b>입력 2종</b>: 전체 그래프만 / 전체 그래프 + 인접 정보<br/><b>출발·목적지 84쌍</b>: 출발은 모든 노드 13개, 목적지는 물품을 싣고 내리는 도킹 노드 7개입니다.<br/>13 × 7 − 출발과 도착이 같은 7쌍 = 84쌍<br/><b>총 5,880회</b>: 7개 모델 × 2개 입력 × 84쌍 × 5회 반복'),
-            ('결과','Kev 0.8B + 인접 추가: 도착 420/420, 최단 비용 일치 220/420(52.4%), 중앙값 0.409초. Kev 4B + 전체: 도착 400/420, 최단 일치 315/420(75.0%), 0.613초.'),
-            ('선택','<b>Kev 0.8B + 인접 정보 추가</b>를 채택했습니다. 도착률 100%와 경로 생성 시간 중앙값 <b>0.409초</b>를 함께 고려했습니다. 최단 비용 일치율이 높은 Kev 4B + 전체 그래프(중앙값 0.613초)는 대안으로 비교했습니다.')]),
-        ('04 / COLLABORATION','작업·문서·알림 연결',[
-            ('필요','스프린트 작업, 문서, 코드 변경과 회의 일정을 팀에서 함께 확인할 환경이 필요했습니다.'),
-            ('구현','Jira 스프린트·백로그 운영을 설정하고 Slack 티켓 생성, Confluence·Jira 연결, GitHub 알림을 구성했습니다.'),
-            ('운영','Slack에서 티켓 상태와 push·commit 알림을 확인하고, Slackbot 리마인더로 회의 알림을 받도록 설정했습니다.')])]
+        ('01 / FMS · AI','경로 선택과 검증',[
+            ('문제','생성형 모델이 지도에 없는 간선을 포함한 경로를 출력했습니다.'),
+            ('접근','단일 목적지·지도 좌표 조건에 맞춰 A* 경로의 간선 가중치 합을 최단 거리 비교 기준으로 정했습니다. 모델은 다음 노드를 반복 선택하고 코드는 연결성·재방문과 가중치 합을 검증했습니다.'),
+            ('결과','V2: 결정형 Kev 0.8B + 인접 정보 조건 선정. 420/420회 도착(100%), 최단 거리 일치율 52.4%(220/420), 중앙값 0.409초. 시뮬레이션 주행에 연동했습니다.')]),
+        ('02 / FMS · AI','입력 컨텍스트 최적화',[
+            ('문제','이력·거리·방위 정보를 더 많이 제공해도 경로 품질이 향상되지 않고 입력 키 순서에 따라 결과가 달라졌습니다.'),
+            ('접근','생성형 4종·결정형 4종 모델과 입력 컨텍스트 8종을 비교해 필수 정보와 직선거리 조건을 선정했습니다.'),
+            ('결과','V3: Kev 0.8B의 최단 거리 일치가 기존 컨텍스트 57.1%(48/84)에서 필수 정보·직선거리 조건 72.6%(61/84)로 개선(+15.5%p). 도착 84/84, 경로 생성 중앙값 0.29초.')]),
+        ('03 / 음주컷','MQ-3 초기 측정 지연 개선',[
+            ('문제','MQ-3의 초기 측정값이 불안정하고 안정화까지 시간이 걸려 측정 지연이 발생했습니다.'),
+            ('접근','제조사 데이터시트를 AI로 분석해 알코올 농도에 따른 이산화주석(SnO₂) 감지 소재의 저항 변화 원리와 예열 필요성을 파악했습니다.'),
+            ('결과','시스템 초기 구동 단계에서 센서를 사전 예열하도록 동작 흐름을 개선해 측정 요청 후 대기 시간을 줄이고자 했습니다.')])]
     for k,t,rows in cases:
-        b.text(k,38,y,143,7.5,ACCENT,True)
-        b.text(t,38,y-17,143,11,bold=True)
-        yy=y
+        b.text(k,38,y,W-76,8.5,ACCENT,True)
+        yy=b.text(t,38,y-16,W-76,14,bold=True,leading=19)-9
         for label,body in rows:
-            b.text(label,192,yy,32,8.5,ACCENT,True)
-            yy=b.text(body,236,yy,W-274,8.7,leading=13)-9
-        y=min(y-120,yy-6); b.line(y,color=ACCENT); y-=13
+            b.text(label,45,yy,52,9.5,ACCENT,True)
+            yy=b.text(body,104,yy,W-142,9.5,leading=15)-9
+        y=min(y-164,yy-5)
+        b.line(y,color=ACCENT); y-=15
 
-    y=b.title('03 / EXPERIENCE & EDUCATION','주요 이력','웹 백엔드 개발과 현장 장비 경험을 로봇 소프트웨어로 확장하고 있습니다.')
+    y=b.title('03 / EXPERIENCE','주요 이력','웹 백엔드 개발 및 현장 장비 경험')
     for date,title,body,h in [
         ('2025.04 - 2026.01','엑서테크 | 프리랜서','BMS 검사장비 CS 및 테스트 보조와 C# S/W 유지보수<br/>미국 현장 파견 2회<br/>검사장비 테스트·유지보수 1.5개월 / 장비 셋업·CS 3개월',106),
         ('2023.09 - 2025.03','에어텔닷컴 그룹 | 웹 백엔드','PHP / Laravel 기반 상품·주문·정산 데이터 처리<br/>커머스 채널 상품 연동과 내부 ERP 유지보수<br/>재직 중 소속 변경: 마케팅하이랜즈 → 에어텔닷컴',106),
@@ -177,18 +185,6 @@ def portfolio():
         b.text(title,174,y,W-212,12,bold=True)
         b.text('• '+body.replace('<br/>','<br/>• '),174,y-26,W-212,9,leading=15)
         y-=h; b.line(y,color=BLUE); y-=17
-    y=b.text('웹 백엔드 개발 경력은 1년 7개월입니다. 운영직으로 근무했던 회사에 소프트웨어로 전공을 바꿔 2023년 개발자로 다시 합류했습니다.',38,y,W-76,9)-24
-    cw=(W-92)/2
-    for xx,title,logo,body in [
-        (38,'학력','singgu-symbol.png','<b>신구대학교 · IT소프트웨어학과</b><br/>3년제 · 2025년 졸업<br/>학점 4.18 / 4.5'),
-        (54+cw,'전문 교육','kcci-symbol.png','<b>대한상공회의소 서울기술교육센터</b><br/>AI융합 로봇 SW개발자 3기<br/>진행 중')]:
-        b.rect(xx,y,cw,150,'#F3F6F8'); b.line(y,xx,cw,BLUE)
-        b.text(title,xx+12,y-14,cw-24,12,bold=True)
-        b.c.drawImage(str(ROOT/'assets'/logo),xx+12,y-79,30,30,mask='auto',preserveAspectRatio=True)
-        b.text(body,xx+12,y-91,cw-24,9,leading=16)
-    y-=166
-    b.text('프로젝트 상세 자료와 시연 영상은 온라인 포트폴리오에서 확인할 수 있습니다.',38,y,W-76,9)
-    b.link('cseun.github.io',SITE,y-22)
     b.save()
     shutil.copy2(b.path,ROOT/'assets'/b.path.name)
 

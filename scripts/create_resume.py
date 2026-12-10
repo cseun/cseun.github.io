@@ -5,8 +5,8 @@ def resume():
     b=Editorial('choi-seeun-resume.pdf',1,'RESUME')
     b.page('CAREER / EDUCATION')
     b.text('최세은',38,756,350,29,bold=True,leading=39)
-    b.text('로봇 시스템 개발자',38,711,350,12,BLUE,True)
-    b.text('웹 백엔드와 현장 장비 경험을 바탕으로<br/>로봇 제어와 관제 소프트웨어를 개발합니다.',38,684,365,9.5)
+    b.text('개발자',38,711,350,12,BLUE,True)
+    b.text('업무와 문제를 정리해<br/>시스템과 도구로 해결합니다.',38,684,365,9.5)
     b.image('profile.jpg',464,758,85,110)
     b.text('<a href="mailto:cseeun98@gmail.com">cseeun98@gmail.com</a>  |  <a href="https://github.com/cseun">github.com/cseun</a>',38,642,510,8.5)
     b.line(619,color=BLUE)
@@ -22,14 +22,14 @@ def resume():
         y-=h
     b.line(y,color=BLUE); y-=13
     b.text('학력·교육',38,y,125,12,bold=True)
-    b.text('<b>신구대학교 IT소프트웨어학과</b> · 3년제 · 2025년 졸업 · 4.18 / 4.5',175,y,382,9)
-    b.text('<b>대한상공회의소 서울기술교육센터</b><br/>AI융합 로봇 SW개발자 3기 과정 진행 중',175,y-26,382,9)
+    b.text('<b>신구대학교 IT소프트웨어학과</b> · 3년제 · 2025년 졸업 · 4.19 / 4.5',175,y,382,9)
+    b.text('<b>대한상공회의소 서울기술교육센터</b><br/>AI융합 로봇 SW개발자 3기 수료 · 2026.04.14~11.09 · 950시간',175,y-26,382,9)
     y-=76; b.line(y,color=BLUE); y-=13
     b.text('기술',38,y,125,12,bold=True)
-    b.text('PHP · Laravel / React · React Native · Expo / Python<br/>STM32 · CAN · PLC · HMI / Figma · Git · Jira · Confluence · Slack',175,y,382,8.7,leading=14)
+    b.text('PHP · Laravel / React · React Native · Expo / Python<br/>ROS 2·Nav2(실습) · OpenCV / STM32 · CAN · PLC · HMI / Figma · Git · Jira · Confluence · Slack',175,y,382,8.7,leading=14)
     y-=51; b.line(y,color=BLUE); y-=13
     b.text('주요 프로젝트',38,y,125,12,bold=True)
-    b.text('<b>AX Multi-Robot Logistics</b> · FMS UI·React 구현, LLM 경로 평가<br/>7개 모델·2개 입력 조건을 5,880회 평가하고 시뮬레이션 주행에 연결.<br/><b>Kick CAN</b> · Node 2 계기판, TFT 2대·CLCD·조명·부저 제어<br/><b>SafeKick</b> · React Native·Expo 앱, HTTP·SSE 서버 연동<br/><b>음주컷 / PLC MPS</b> · 측정 데모·시제품 / 수동·자동 제어·HMI',175,y,382,8.6,leading=14)
+    b.text('<b>AX Multi-Robot Logistics</b> · FMS UI·React 구현, LLM 경로 평가<br/>로컬 LLM 생성 경로 검증 및 반복 평가, 시뮬레이션 주행 연동.<br/><b>Kick CAN</b> · Node 2 계기판, TFT 2대·CLCD·조명·부저 제어<br/><b>SafeKick</b> · Claude·Figma AI·Codex 활용 React Native 앱 개발·통합<br/><b>음주컷 / PLC MPS</b> · 상태 머신·LED·실측 3D 모델링 / PLC·HMI',175,y,382,8.6,leading=14)
     y-=90
     b.link('상세 포트폴리오 · cseun.github.io',SITE,y,175,382)
     b.save()

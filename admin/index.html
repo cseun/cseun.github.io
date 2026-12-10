@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최세은 · 관리자 자료실</title>
+<link rel="stylesheet" href="admin.css?v=20261209-1">
+<script src="../community-config.js"></script>
+<script src="admin.js?v=20261209-1" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../">← 공개 포트폴리오</a><span>최세은 · 관리자 자료실</span></div></header>
+<main class="wrap">
+  <div class="intro"><p class="eyebrow">ADMIN WORKSPACE</p><h1>프로젝트 근거와 운영 자료</h1><p>공개 포트폴리오에는 핵심 결과를, 이 화면에는 단계별 시험 조건과 자료를 정리했습니다.</p></div>
+  <section class="login-card" id="login-section" aria-labelledby="login-title">
+    <h2 id="login-title">관리자 로그인</h2>
+    <form id="admin-login"><label for="admin-password">비밀번호</label><input id="admin-password" type="password" required autocomplete="current-password"><button type="submit">로그인</button></form>
+    <p id="login-status" role="status"></p>
+  </section>
+  <div id="workspace" hidden>
+    <div class="workspace-nav"><nav aria-label="관리자 자료 메뉴"><button type="button" data-panel="benchmarks" aria-pressed="true">경로 판단 시험</button><button type="button" data-panel="plan" aria-pressed="false">취업 준비 일정</button><button type="button" data-panel="stats" aria-pressed="false">방문 통계</button><button type="button" data-panel="documents" aria-pressed="false">학력 증명서</button></nav><button id="logout" type="button">로그아웃</button></div>
+    <section id="benchmarks" class="panel" aria-labelledby="benchmarks-title">
+      <div class="section-head"><div><p class="eyebrow">FMS AI · V0–V3</p><h2 id="benchmarks-title">경로 판단 시험 기록</h2></div><a href="../#fms-stage-results-title">공개용 요약 보기 ↗</a></div>
+      <p class="callout"><strong>지표 정의</strong> · V0는 정답 경로와 노드 순서가 완전히 같은지를 집계했습니다. V1은 A* 기준 경로와 경로 순서·거리 일치를 비교했고, 시작·목적지 및 모든 유향 간선을 통과한 완성 경로를 <b>유효 경로</b>로 기록했습니다. V2·V3의 도착률은 다음 노드를 반복 선택해 목표에 도착한 전체 경로 시험의 지표입니다. 지도·모델·입력 조건이 달라 단계별 수치를 하나의 동일 조건 개선율로 계산하지 않습니다.</p>
+      <div class="summary-metrics"><div><span>최종 V3 도착률</span><strong>84/84 · 100%</strong></div><div><span>최종 V3 최단 거리 일치율</span><strong>61/84 · 72.6%</strong></div><div><span>최종 V3 경로 생성 중앙값</span><strong>0.29초</strong></div></div>
+      <div class="table-scroll"><table><caption>단계별로 측정한 시험 지표</caption><thead><tr><th>단계</th><th>시험 범위</th><th>경로·거리 결과</th><th>시간</th><th>판단</th></tr></thead><tbody>
+        <tr><th>V0 · 장비</th><td>14노드·28간선 방향 그래프의 5개 출발·도착 쌍. 공통 5종 중 측정 무효 1종을 제외하고 qwen3:0.6b, llama3.2:3b, qwen3:4b, gemma3:4b를 각 25회 비교.</td><td><b>공통 4종의 정답 경로 일치:</b> PC 40/100(40%), Jetson 35/100(35%). 최단 거리 일치율은 별도 집계 없음.</td><td>공통 모델별 응답 중앙값에서 Jetson/PC 6.4~8.6배. 0.15초 이내 0건.</td><td>이후 시험 장비를 PC로 선정</td></tr>
+        <tr><th>V1 · 모델</th><td>생성형 경로 직접 생성: PC 10종×25회, Jetson 5종×25회. 결정형 모델을 5개 경로 중 최단 후보 선택에 적용해 별도 시험.</td><td><b>생성형 유효 경로:</b> PC 144/250(57.6%), Jetson 50/125(40%). <b>생성형 최고 · 최단 거리 일치:</b> gemma3 12B 15/25(60%). <b>생성형 최단 거리 전체:</b> PC 65/250(26%), Jetson 20/125(16%); PC 지도 밖 간선 88/250회. <b>결정형 최고 · 최단 후보 선택:</b> Kev 4B 215/250(86%).</td><td>gemma3 12B 중앙값 1.28초. Kev 4B 후보 선택 약 0.63초, Kev 0.8B 약 0.204초.</td><td>직접 생성의 한계를 확인하고 결정형 후보 선택을 본격 검증</td></tr>
+        <tr><th>V2 · 선택 방식</th><td>Direct·CoT·Iterative 및 후보 제한 비교. 전체 경로: 7개 모델×2개 입력×84개 경로×5회.</td><td>Kev 0.8B + 인접 정보: 도착 420/420(100%), 최단 거리 일치 220/420(52.4%). 후보 제한 시험에서 없는 간선 0건.</td><td>전체 경로 생성 중앙값 0.409초</td><td>후보 노드 선택과 코드 검증으로 전환</td></tr>
+        <tr><th>V3 · 입력 조건</th><td>13노드·30간선 지도, 생성형 4종·결정형 4종, 입력 조건 8종. 조건마다 84개 경로×5회.</td><td><b>최단 거리 최고:</b> Kev 4B 도착 84/84(100%), 최단 거리 일치 74/84(88.1%). <b>최종 채택:</b> Kev 0.8B 도착 84/84(100%), 최단 거리 일치 61/84(72.6%). 같은 모델의 기존 컨텍스트 48/84(57.1%).</td><td>경로 생성 중앙값 Kev 4B 0.61초, Kev 0.8B 0.29초.</td><td>도착률이 같아 속도·크기를 고려해 Kev 0.8B 선택</td></tr>
+      </tbody></table></div>
+      <div class="benchmark-details">
+        <details><summary>V0 장비 비교 · 공통 모델별 결과</summary>
+          <p>원래 공통 모델 5종을 시험했고, 출력이 512토큰에서 잘린 DeepSeek 1종을 제외한 4종을 비교했습니다. 정답 경로 일치 합계는 PC 40/100회(40%), Jetson 35/100회(35%)입니다. 아래 시간은 각 모델의 응답 중앙값입니다.</p>
+          <div class="table-scroll"><table><thead><tr><th>공통 모델</th><th>PC 정답</th><th>Jetson 정답</th><th>PC 시간</th><th>Jetson 시간</th><th>Jetson/PC</th></tr></thead><tbody>
+            <tr><th>qwen3:0.6b</th><td>10/25</td><td>5/25</td><td>0.18초</td><td>1.18초</td><td>6.4배</td></tr>
+            <tr><th>llama3.2:3b</th><td>0/25</td><td>0/25</td><td>0.26초</td><td>2.02초</td><td>7.7배</td></tr>
+            <tr><th>qwen3:4b</th><td>15/25</td><td>15/25</td><td>0.38초</td><td>3.00초</td><td>8.0배</td></tr>
+            <tr><th>gemma3:4b</th><td>15/25</td><td>15/25</td><td>0.45초</td><td>3.90초</td><td>8.6배</td></tr>
+          </tbody></table></div>
+          <p>Jetson의 gemma3:4b는 GPU에 76%만 적재돼 시간 비교에 영향이 있을 수 있습니다.</p>
+        </details>
+        <details><summary>V1 생성형 경로 직접 생성 · 판정과 실패 유형</summary><p><code>valid_path</code>는 출력 경로의 첫 노드·끝 노드가 요청과 같고 모든 유향 간선이 실제로 연결되는지 검사합니다. 반복 노드가 있어도 이 조건을 통과할 수 있어 V2·V3의 반복 선택 도착률과 같은 이름으로 표시하지 않습니다. PC 250회의 유형은 최단 경로 65회, 없는 간선 88회, 도착 노드 오류 18회, 연결되지만 더 먼 경로 69회, 노드 반복 10회입니다. Jetson 125회는 각각 20·51·24·25·5회였습니다. 이 시험의 원시 CSV에서 <code>shortest_path_match_rate</code>와 <code>shortest_distance_match_rate</code>의 합계는 PC 65/250, Jetson 20/125로 같습니다.</p></details>
+        <details><summary>V1 결정형 후보 선택 · 별도 시험</summary><p>연결된 경로 5개와 각 경로의 거리를 제시하고 최소 가중치 경로를 선택하게 했습니다. PC에서 Kev 4B는 215/250회(86%, 경로 질문 중앙 약 0.63초), Kev 0.8B는 200/250회(80%, 약 0.204초) 정답을 골랐습니다. Kev 0.8B는 정답 후보가 1번 위치일 때 0/50회, 2~5번 위치일 때 200/200회로 선택지 위치의 영향을 보였습니다. 생성형의 전체 경로 생성 결과와 같은 지표로 합산하지 않습니다.</p></details>
+      </div>
+      <div class="sources"><h3>근거 자료</h3><ul><li>V0: 2026-10-01 <code>v0_llm-benchmark-results-tables.docx</code>의 장비·모델 표</li><li>V1: 2026-10-02 <code>V1-benchmark-results-tables.docx</code>와 PC·Jetson <code>model_summary.csv</code>의 <code>shortest_distance_match_rate</code></li><li>V2·V3: 최종 발표자료의 단계별 시험 결과와 웹 포트폴리오의 원본 슬라이드</li></ul><a href="../#fms">프로젝트와 발표자료 보기 ↗</a></div>
+    </section>
+    <section id="plan" class="panel" hidden><div class="section-head"><h2>취업 준비 일정</h2></div><div id="plan-content">탭을 열면 불러옵니다.</div></section>
+    <section id="stats" class="panel" hidden><div class="section-head"><h2>방문 통계</h2></div><div id="stats-content">탭을 열면 불러옵니다.</div></section>
+    <section id="documents" class="panel" hidden><div class="section-head"><h2>학력 증명서</h2></div><div class="document-links"><a href="../assets/singgu-transcript-public.pdf" target="_blank" rel="noopener noreferrer">성적증명서 보기 ↗</a><a href="../assets/singgu-graduation-public.pdf" target="_blank" rel="noopener noreferrer">졸업증명서 보기 ↗</a></div><p class="document-note">현재 PDF 파일은 공개 정적 경로에 있습니다. 이 화면에서 링크만 로그인 후 표시하며, 파일 주소 자체의 접근을 차단하지는 않습니다.</p></section>
+  </div>
+</main>
+</body>
+</html>

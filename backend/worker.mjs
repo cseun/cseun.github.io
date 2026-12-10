@@ -12,9 +12,13 @@ async function route(request, env) {
   const now = Math.floor(Date.now() / 1000);
   if (!env.ADMIN_PASSWORD || !env.IP_SALT) return json({ error: '서버 설정을 준비 중입니다.' }, 503);
   const ip = await digest(env.IP_SALT + (request.headers.get('CF-Connecting-IP') || 'unknown'));
-  if (request.method === 'GET' && path === '/admin/stats') {
+  if (request.method === 'GET' && ['/admin/stats', '/admin/plan'].includes(path)) {
     const token = request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
     if (!token || !await env.DB.prepare('SELECT token FROM sessions WHERE token=? AND expires>?').bind(await digest(token), now).first()) return json({ error: '다시 로그인해주세요.' }, 401);
+    if (path === '/admin/plan') {
+      if (!env.PLAN_JSON) return json({ error: '취업 준비 일정을 준비 중입니다.' }, 503);
+      return json(JSON.parse(env.PLAN_JSON));
+    }
     const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
     const total = await env.DB.prepare('SELECT COALESCE(SUM(views),0) AS n FROM visits').first();
     const today = await env.DB.prepare('SELECT COALESCE(SUM(views),0) AS views, COUNT(*) AS visitors FROM visits WHERE day=?').bind(day).first();

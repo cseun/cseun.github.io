@@ -1,8 +1,12 @@
-# 최세은 · 로봇 시스템 개발자 포트폴리오
+# 최세은 · 개발자 포트폴리오
 
-웹 백엔드와 현장 장비 경험을 바탕으로 로봇 제어와 관제 소프트웨어를 개발합니다.
+문제를 정리하고, 필요한 시스템을 만듭니다.
 
 **→ https://cseun.github.io**
+
+AI 업무자동화 직무용 별도 버전: `https://cseun.github.io/ax/` (`ax/index.html`, `ax/style.css`).
+이 페이지의 PDF는 `scripts/create_ax_portfolio.py`로 생성하며 `assets/choi-seeun-ax-portfolio.pdf`를 내려받습니다.
+AX 버전에는 채용보드 개인 프로젝트를 소개하며, 공개용 화면 자료는 `assets/jobboard-*.png`에 보관합니다.
 
 ---
 
@@ -10,11 +14,11 @@
 
 | | 프로젝트 | 담당 | 기술 |
 | --- | --- | --- | --- |
-| 01 | **AX MULTI-ROBOT LOGISTICS** — 팀 E1I6, 담당 파트 FMS AI | **디자인·프론트엔드:** Figma·Claude AI로 UI 설계, ChatGPT·Figma를 활용한 React 구현<br>**AI·LLM:** 모델 선정·테스트·비교와 최단 경로 생성·주행 구현<br>**팀원 담당:** ROS 2/MQTT 로봇 연동, A*·예외 처리 | React, Figma, ROS 2, MQTT |
-| 02 | **Kick CAN** — CAN 기반 RC카의 계기판 노드 | Node 2 — 상태 표시와 출력 제어 | STM32, CAN, SPI, I2C |
-| 03 | **SafeKick** — 출발 전 안전 점검을 안내하는 앱 | UI/UX, 앱 화면 흐름, 프론트엔드 | React Native, Expo, SSE |
-| 04 | **음주컷** — 음주 측정 데모와 시제품 제작 | 기획, STM32 측정 데모, 케이스 모델링 | STM32, MQ-3, UART, Fusion 360 |
-| 05 | **PLC MPS** — 수동 장비 제어와 HMI 화면 구성 | 수동 동작, 장비 제어, HMI 화면 | MELSEC Q, GX Works2, GT Designer3 |
+| 01 | **AX MULTI-ROBOT LOGISTICS** — 팀 E1I6, 담당 파트 FMS AI | **디자인·프론트엔드:** Figma AI·Claude·ChatGPT를 활용한 관제 UI 설계 및 React 구현<br>**통신:** ROS 2·Zenoh 환경 파악 및 ROS 2 Gateway 구현<br>**AI·LLM:** 로컬 LLM 경로 생성·코드 기반 검증·반복 평가 및 시뮬레이션 주행 연동<br>**팀원 담당:** 로봇 측 ROS 2/MQTT 연동, A*·예외 처리 | React, Figma, ROS 2, MQTT |
+| 02 | **Kick CAN** — CAN 기반 RC카의 계기판 노드 | Node 2 — CAN 수신 ID·형식·길이 검증, TFT·CLCD·PWM 헤드라이트·부저 출력 | STM32, CAN, SPI, I2C |
+| 03 | **SafeKick** — 출발 전 안전 점검을 안내하는 앱 | UI/UX와 앱 서비스 흐름 설계, Claude·Figma AI·Codex를 활용한 프론트엔드 구현·통합 | React Native, Expo, SSE |
+| 04 | **음주컷** — 음주 측정 데모와 시제품 제작 | 기획, STM32 상태 머신 설계·시작/측정 신호 처리·LED 상태 제어, 실측 기반 케이스·센서 거치대 모델링 및 STL 출력 | STM32, MQ-3, UART, Fusion 360 |
+| 05 | **PLC MPS** — 2인 팀 · 수동 장비 제어와 HMI 화면 구성 | 팀 공통 M/D 레지스터·I/O 주소 범위와 HMI·PLC 쓰기 주체 정의, 수동·자동 동작, 장비 제어, HMI 화면 | MELSEC Q, GX Works2, GT Designer3 |
 
 **기타 · 협업 환경 셋업과 알림 연동:** E1I6 프로젝트의 Jira 스프린트·백로그 운영 방식 설정, Slack에서 Jira 티켓 생성 및 작업 알림 연동, Confluence 문서와 Jira 이슈 연결, GitHub 작업 알림 연동 및 Slackbot 회의 리마인더 설정.
 
@@ -30,14 +34,16 @@
 
 ## 학력 · 교육
 
-- 신구대학교 IT소프트웨어학과(3년제) 2025년 졸업 · 학부 성적 4.18 / 4.5
-- 대한상공회의소 서울기술교육센터 AI융합 로봇 SW개발자 3기 과정 진행 중
+- 신구대학교 IT소프트웨어학과(3년제) 2025년 졸업 · 학부 성적 4.19 / 4.5
+- 대한상공회의소 서울기술교육센터 AI융합 로봇 SW개발자 3기 수료 (2026.04.14 ~ 2026.11.09, 950시간)
+  - 주요 교육: AI·Python·머신러닝·CNN·OpenCV (100시간) · C/C++·Linux·빌드 (100시간) · ROS·IoT·센서·모터·HMI (140시간) · Cortex-M4·임베디드 펌웨어 (120시간) · PLC·산업용 네트워크 (140시간)
+  - ROS 2 Topic·QoS·Launch, Nav2 및 OpenCV 실습
 
 ## 기술
 
 - **언어** C / C++ / C# (WinForms) / Python
 - **웹 · 백엔드** PHP / Laravel / JavaScript / HTML, MySQL, PostgreSQL, Docker, REST API
-- **로봇 · 관제** Linux, ROS 2, Nav2, MQTT, FastAPI
+- **로봇 · 관제** Linux, ROS 2·Nav2 (교육 실습), MQTT, FastAPI
 - **임베디드 · 통신** STM32, CAN / UART / SPI / I2C / PWM
 - **앱 · 프론트** React, React Native, Expo
 - **협업 · 도구** Git, Jira, Confluence, Figma, Fusion 360
@@ -67,7 +73,7 @@ assets/         이미지와 시연 영상
 ### PDF 다운로드
 
 상단 프로필의 PDF 다운로드 버튼은 `assets/choi-seeun-portfolio.pdf`를 제공합니다.
-현재 포트폴리오 PDF는 `scripts/reference_portfolio.py`로 생성합니다(5페이지).
+현재 포트폴리오 PDF는 `scripts/reference_portfolio.py`로 생성합니다(6페이지). FMS 성과·담당 요약과 V0~V3 시험 결과를 각각 한 쪽에 배치합니다.
 경력기술서는 `scripts/create_application_pdfs.py`의 `career()` 함수로 생성합니다.
 이력서는 `scripts/create_resume.py`로 생성합니다(1페이지).
 제출용 요약 문구를 각 스크립트에서 관리하며,
