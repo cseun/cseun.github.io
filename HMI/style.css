@@ -16,7 +16,7 @@ img{max-width:100%;height:auto}
 .site-header nav{display:flex;align-items:center;gap:26px;font-size:12px;font-weight:700}
 .site-header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.site-header nav{gap:13px}.header-inner{gap:14px}}
-@media(max-width:900px){.site-header nav{display:none}}
+
 .hero{background:radial-gradient(circle at 82% 15%,#eaf3ec 0,transparent 38%),linear-gradient(150deg,#f8faf7,#f2f7f4);border-bottom:1px solid var(--line)}
 .hero-layout{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;row-gap:12px;align-items:center;padding:62px 0 67px}
 .hero-profile-photo{grid-column:1;grid-row:1/3;display:block;width:220px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);border-radius:7px}
@@ -84,3 +84,8 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 .path-steps span{display:block;margin-top:3px;font-size:10.5px;line-height:1.5;color:var(--muted)}
 .hold-rule-section+.hold-rule-section{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 @media(max-width:900px){.path-steps{grid-template-columns:1fr}.path-steps li+li{border-left:0;border-top:1px solid var(--line)}.path-steps li:not(:last-child)::after{content:"\2193";top:auto;right:auto;bottom:-8px;left:50%;transform:translateX(-50%);padding:0 2px}}
+/* mobile nav, readable small text, tablet data-flow card */
+.brand small,.signal-node small,.signal-node span,.career-item h3 small,.mps-flow-card span,.mps-flow-decision span,.mps-flow-branch span,.mps-flow-finish>span,.screen figcaption span,.mapping-row code,.mapping-head,.related-data-flow span,.related-data-flow small,.hero-tags span,.path-steps span,.header-contact{font-size:11px}
+.signal-node span{white-space:normal}
+.related-data-flow span{overflow-wrap:anywhere;padding-left:3px;padding-right:3px}
+@media(max-width:650px){.eyebrow{font-size:11px}.mapping-row,.mapping-row code,.signal-node small,.signal-node span,.header-contact{font-size:11px}.signal-node small{letter-spacing:-.02em}.signal-node{padding:9px 6px}.site-header nav{grid-column:1/-1;grid-row:2;gap:8px;margin-top:8px;overflow-x:auto;font-size:12px}.site-header nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:19px;background:#fff}.header-contact{grid-row:3}}
