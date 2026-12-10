@@ -193,3 +193,4 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 .hero-copy{align-self:start !important}
 .hero-bar{grid-column:1/-1;grid-row:2;margin-top:10px;padding-top:20px;border-top:1px solid var(--line)}
 @media(max-width:650px){.hero-bar{grid-column:1;grid-row:3;margin-top:0}.hero-layout{grid-template-rows:auto auto auto}}
+.hl-soft{padding:0 2px;background:linear-gradient(transparent 55%,#cdeae1 55%);color:inherit}
