@@ -133,7 +133,7 @@ def portfolio():
     d.row('서보·수치 문제', '전원 직후 서보 기동 실패에는 초기 타이머로 약 1초 지연을 적용했습니다. HMI 입력 숫자와 PLC 제어에 필요한 시간·속도 단위가 달라 D 레지스터 값을 스케일링했습니다.')
     assert d.y >= 45, f'Portfolio page 1 overflow: {d.y}'
 
-    d.page('원인을 찾는 과정을 다음 점검으로', 'FIELD CASE  /  SOURCE: ANONYMIZED INTERNAL 8D REPORT')
+    d.page('로그 분석부터 임시 제어까지, 단계별 현장 대응', 'FIELD CASE  /  SOURCE: ANONYMIZED INTERNAL 8D REPORT')
     d.paragraph('이차전지 가스 검사 중 센서 출력이 일시적으로 오류값으로 수신되며 NG 판정이 발생했습니다. 값의 의미를 확인하고 버전·과거 이력·기존 자료를 대조한 뒤 점검 범위를 좁혔습니다.', 9.3, 17)
     d.section('02  검사장비 센서 출력 이상 대응', '미국 제조 현장 · 엑서테크 검사장비 기술 지원 · 프리랜서')
     # TODO(확인필요): "약 10회 중 1회"의 단위(제품 10개 / 검사 10회 등)
