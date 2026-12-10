@@ -171,3 +171,6 @@ h1 span{font-size:.42em;letter-spacing:-.02em;font-weight:700;color:var(--teal);
 @media(max-width:900px){.mps-svg{display:none}}
 .ico{flex:none;margin-left:7px;vertical-align:-2px}
 .hero-links .ico,.plc-demo-heading .ico{margin-left:5px}
+.career-item h3 small.tag-edu{background:#fdf1dc;border-color:#e6c88e;color:#7a4f12;font-weight:600}
+.career-item h3 small.tag-free{background:#e7eefb;border-color:#b3c8ee;color:#254f8f;font-weight:600}
+.career-item h3 small.tag-dev{background:var(--teal-soft);border-color:#90bfb2;color:var(--teal-dark);font-weight:600}
