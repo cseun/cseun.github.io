@@ -221,19 +221,18 @@ def career():
                 ('', '반복 입력 업무 감소')])])
     assert d.y >= 45, f'Career page 1 overflow: {d.y}'
 
-    d.page('PLC · HMI 프로젝트와 연관 경력', 'PROJECT EXPERIENCE  /  HMI FIRST')
+    d.page('프로젝트 및 교육·기술 기반', 'PROJECT & EDUCATION')
     d.section('프로젝트')
     d.block('PLC MPS', ['수동·자동 제어와 HMI 화면', '2인 팀 프로젝트', 'MELSEC Q / MPS', 'GX Works2 / GT Designer3'],
-            'HMI와 래더의 주소 기준을 먼저 확정해 수동·자동 제어와 화면 상태 표시를 구현했습니다.',
-            [('PLC·HMI 구현', '자동·수동 제어와 HMI 화면 구현', [
-                ('', 'Main·Equipment·Manual·Servo Control HMI와 기본 자동·수동·램프·창고 비움 래더 구현, M/D 주소 확정'),
-                ('', 'M0~M599 자동·수동·HMI·내부·서보 영역 분리, D0~D50+ 수량·시간·서보·설정·알람·창고 상태로 할당'),
-                ('', 'HMI 버튼 M200~M299와 PLC 상태 표시 M300~M399의 쓰기 주체 분리'),
-                ('', 'Manual 실린더 조작, Servo 원점 복귀·위치 티칭·JOG와 상태·에러 표시')])])
+            'MPS 장비의 금속·비금속 재질 분리 적재·배출 로직과 HMI 화면을 구현했습니다.',
+            [('PLC·HMI 구현', 'PLC 래더 설계 및 HMI 화면 구현', [
+                ('', '4개 제어 화면(Main·Equipment·Manual·Servo)과 자동·수동·램프·창고 비움 래더 구현 및 M/D 주소 확정'),
+                ('', 'M·D 레지스터를 기능별로 나눠 할당하고, HMI 버튼과 PLC 상태 표시의 쓰기 주체 분리'),
+                ('', 'Main 화면 제어 연결, Equipment 동작·적재·작업 수량 표시, Manual 실린더 조작 및 Servo 티칭·JOG·에러 표시 구현')])])
     d.section('연관 프로젝트와 교육')
     d.row('CAN 계기판', 'STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI 공유 버스 구성을 담당했습니다.')
-    d.row('센서 상태 제어', 'MQ-3 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 다뤘습니다.')
-    d.row('학력', '신구대학교 IT소프트웨어학과 졸업(2025.02, 4.19/4.5)')
+    d.row('센서 상태 제어', 'MQ-3 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 구현했습니다.')
+    d.row('학력', '신구대학교 IT소프트웨어학과 졸업 (2025.02, 4.19/4.5)')
     d.row('교육', '대한상공회의소 서울기술교육센터 · AI융합 로봇 SW개발자 3기 · 950시간 (2026.04–2026.11). PLC·STM32·CAN·ROS2 등 로봇 SW 실습 과정 수료. 과정 내용: AI·Python·OpenCV, C/C++·Linux, ROS·IoT·센서·모터·HMI, Cortex-M4 임베디드, PLC·산업용 네트워크')
     d.section('기술 기반')
     d.row('설비·현장', 'MELSEC Q · GX Works2 · GT Designer3 · C# 검사장비 · 센서·통신 로그')
