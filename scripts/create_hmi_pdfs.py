@@ -119,6 +119,7 @@ def portfolio():
     d.page('HMI 엔지니어 포트폴리오', 'CHOI SEEUN  /  PLC · HMI · FIELD TROUBLESHOOTING')
     d.paragraph('PLC 신호의 용도와 쓰기 주체를 먼저 정하고, 조작·상태·오류를 현장에서 확인할 수 있는 화면으로 구성했습니다. 검사장비 기술 지원에서는 센서값과 원시 로그를 대조하며 이상 원인을 단계적으로 좁혔습니다.', 9.5, 16)
     d.section('01  PLC · HMI | 2인 팀 프로젝트', 'MELSEC Q / MPS · GX Works2 · GT Designer3')
+    d.row('제작 환경', 'H/W: 미쓰비시 Q 시리즈 PLC · MPS 장비 · 서보 모터. S/W: GX Works2(PLC 로직 설계) · GT Designer3(HMI 화면 작화).')
     d.row('내 담당', 'Manual·Servo Control HMI, M/D 주소 확정, 기본 자동·수동·램프 래더, 창고 비움 버튼 래더, 코드 병합.')
     d.row('공통 주소 기준', '팀 작업 전에 M0–M599를 동작·HMI·내부·서보 영역으로, D0–D50+를 수량·시간·서보·설정·알람·창고 상태로 구분했습니다.')
     d.row('쓰기 영역 분리', 'HMI 버튼 입력 M200–M299는 HMI가, 상태 표시 M300–M399는 PLC가 쓰도록 정의했습니다. MPS X00–X1F/Y20–Y5F와 서보 X70~/Y70~도 분리했습니다.')
