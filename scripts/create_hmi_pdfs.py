@@ -192,7 +192,7 @@ def career():
     d.paragraph('<b>총 경력 2년 1개월</b>  ·  검사장비 기술 지원 6개월  ·  웹 백엔드 개발 1년 7개월<br/>cseeun98@gmail.com  ·  github.com/cseun  ·  cseun.github.io/HMI/', 9, 8)
     d.section('직무 요약')
     d.row('PLC · HMI', 'MELSEC Q 시리즈 PLC로 MPS 장비의 금속·비금속 재질 분리 적재·배출 로직을 구현했습니다.')
-    d.row('미국 제조 현장', '이차전지 제조 현장에서 검사장비 C# 유지보수와 센서 오류값 원인 분석·대응, 이슈 정리, CS 서포트를 수행했습니다.')
+    d.row('미국 제조 현장', '이차전지 제조 현장에서 검사장비 C# 유지보수와 센서 오류값 원인 분석·대응, 이슈 체계화, CS 서포트를 수행했습니다.')
     d.row('여행사 ERP 백엔드', '7개 커머스 채널과 사내 ERP의 예약·정산 데이터를 연동하는 백엔드를 개발했습니다.')
     d.section('실무 경력')
     d.block('엑서테크', ['검사장비 기술 지원 · 프리랜서', '2025.04–2025.07', '2025.12–2026.01', '6개월 · 미국 현장 파견 2회'],
@@ -232,14 +232,14 @@ def career():
                 ('', '설비 동작·적재 및 수동 실린더 조작, Servo 티칭·JOG·에러 표시 구현')])])
     d.section('연관 프로젝트와 교육')
     d.row('물류 로봇 FMS', '경량 LLM 및 판단 모델을 비교·평가해 경로 판단 결과를 도출하고,<br/>ROS 2 Gateway로 로봇 주행 노드에 전달해 이동하도록 구현했습니다.')
-    d.row('CAN 기반 RC카', 'RC카의 STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI·I2C 통신 핀 구성을 담당했습니다.')
-    d.row('음주 방지 기기', 'STM32로 MQ-3 센서의 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 구현했습니다.')
+    d.row('CAN 기반 RC카', 'RC카의 STM32 계기판 노드에서 CAN 수신 정보의 TFT 표시와 SPI 통신 핀 구성을 담당했습니다.')
+    d.row('음주운전 방지기', 'STM32로 MQ-3 센서의 기준값 대비 변화량 측정, 시작·측정 신호와 상태별 LED 전환 및 사전 예열 흐름을 구현했습니다.')
     d.row('학력', '신구대학교 IT소프트웨어학과 졸업 (2025.02, 4.19/4.5)')
     d.row(f'교육<br/><font size="7.3" color="{MUTED}">대한상공회의소<br/>서울기술교육센터<br/>2026.04–2026.11</font>',
           'AI융합 로봇 SW개발자 3기 · 950시간<br/>과정 내용: AI·Python·OpenCV, C/C++·Linux, ROS·IoT·센서·모터·HMI, Cortex-M4 임베디드, PLC·산업용 네트워크')
     d.section('기술 기반')
     d.row('설비·현장', 'MELSEC Q · GX Works2 · GT Designer3 · C# 검사장비 · 센서·통신 로그')
-    d.row('연관 경험', 'STM32 · CAN · SPI · I2C · PHP/Laravel · REST API · MySQL')
+    d.row('연관 경험', 'STM32 · CAN · SPI · PHP/Laravel · REST API · MySQL')
     return d.save('choi-seeun-hmi-career.pdf')
 
 
