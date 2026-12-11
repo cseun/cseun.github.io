@@ -1,4 +1,4 @@
-"""Five-page portfolio matching the supplied editorial reference layout."""
+"""Seven-page editorial portfolio built from the author's project records."""
 from create_application_pdfs import *
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
@@ -52,7 +52,7 @@ class Editorial(Book):
         self.text(body,x+8,yy,w-16,8.3,leading=12.5)
 
 def portfolio():
-    b=Editorial('choi-seeun-portfolio.pdf',6,'SYSTEM & WORKFLOW PORTFOLIO')
+    b=Editorial('choi-seeun-portfolio.pdf',7,'SYSTEM & WORKFLOW PORTFOLIO')
     b.page('PROFILE / SKILLS')
     x=204; w=W-x-38
     b.c.setStrokeColor(HexColor(COLORS[BLUE])); b.c.setLineWidth(.6); b.c.line(187,70,187,H-70)
@@ -100,12 +100,21 @@ def portfolio():
     y-=77
     b.band('개인 담당 · 관제 UI와 LLM 경로 판단',
            'AI 도구로 관제 화면을 설계하고 React·WebSocket으로 로봇 위치와 경로를 표시했습니다.<br/>ROS 2·Zenoh 환경을 파악해 Gateway를 구현하고, LLM의 다음 노드 선택·코드 검증·시뮬레이션 주행을 연결했습니다.',
-           38,y,W-76,88)
-    y-=101
+           38,y,W-76,76)
+    y-=88
+    y=b.text('시스템 흐름',38,y,W-76,9,ACCENT,True)-5
+    flow=[('01  작업 요청','주문·목적지'),('02  FMS 관제','로봇 위치·경로 표시'),('03  LLM 경로','다음 노드 선택·코드 검증'),('04  주행 연동','시뮬레이션 주행')]
+    step_w=(W-106)/4
+    for i,(title,detail) in enumerate(flow):
+        xx=38+i*(step_w+10)
+        b.rect(xx,y,step_w,41,'#F3F5F8',LINE)
+        b.text(title,xx+7,y-5,step_w-14,8,BLUE,True)
+        b.text(detail,xx+7,y-22,step_w-14,7.2,MUTED)
+    y-=54
     y=b.text('관제 화면과 시뮬레이션',38,y,W-76,11,bold=True)-9
-    b.image('fms-dashboard.png',38,y,half,154)
-    b.image('fms-dashboard-live.png',48+half,y,half,154)
-    y-=160
+    b.image('fms-dashboard.png',38,y,half,132)
+    b.image('fms-dashboard-live.png',48+half,y,half,132)
+    y-=138
     b.text('Figma 관제 화면 설계',38,y,half,8.5,BLUE,True)
     b.text('FMS 웹 관제 대시보드',48+half,y,half,8.5,BLUE,True)
     y-=26; b.line(y); y-=14
@@ -137,12 +146,11 @@ def portfolio():
     y=b.text('V0는 기준 경로와 노드 순서 일치, V1은 완성된 경로의 유효성·최단 거리와 후보 선택, V2·V3는 다음 노드를 반복 선택한 전체 경로의 도착과 최단 거리를 측정했습니다. 단계별 지도와 과제가 달라 하나의 개선율로 연결하지 않습니다.',38,y,W-76,8.5,leading=13)-13
     b.link('모델별 시험 조건과 상세 결과',SITE+'#fms-stage-results-title',y)
 
-    y=b.title('02 / PROJECTS','이전 프로젝트','임베디드 계기판, 안전 앱, 센서 데모와 PLC 제어 프로젝트입니다.')
+    y=b.title('02 / PROJECTS','이전 프로젝트','임베디드 계기판, 안전 앱과 센서 데모를 구현했습니다.')
     projects=[
         ('kickcan-real-card.jpg','01 / EMBEDDED','CAN 기반 RC카 계기판','개인 담당 · Node 2 | STM32 · CAN · SPI','ICD 기반 수신 명령·데이터 타입·출력 대상 정의<br/>CAN 프레임 ID·형식·길이 검증 및 상태 갱신<br/>TFT 2대·CLCD·조명·부저 출력 매핑<br/>SPI 공유·개별 CS 제어, 핀맵·배선 구성','https://github.com/kick-can/Node_2'),
         ('safekick-app-flow.png','02 / APP & DEVICE','SafeKick 안전 앱','React Native · Expo · HTTP · SSE','가입·면허·QR·셀피 인증·안전 점검 화면 구현<br/>Claude·Figma AI·Codex로 코드 검토·통합 / HTTP·SSE 연동<br/>데모 장치 지원 및 제출 영상 기획·편집','https://github.com/safe-kick/safe-kick-app'),
-        ('umjoo-case.jpg','03 / SENSOR & PROTOTYPE','음주 측정 데모와 시제품','개인 담당 · STM32 데모 · Fusion 360','MQ-3 데이터시트 AI 분석·초기 구동 시 사전 예열<br/>상태 머신 설계·시작/측정 신호·LED 전환<br/>Fusion 360 실측 케이스·센서 거치대 및 STL 출력<br/>얼굴 인식·실제 하드웨어 최종 통합은 팀원 담당','https://github.com/Umjoo-Cut/StmDemo'),
-        ('plc-manual.jpg','04 / FACTORY AUTOMATION','PLC 수동·자동 제어와 HMI','2인 팀 · MELSEC Q · GX Works2 · GT Designer3','팀 공통 M/D·I/O 주소 범위와 HMI·PLC 쓰기 주체 정의<br/>수동 입출고·실린더·서보 동작 확인<br/>자동 운전 시퀀스 구성<br/>서보 원점 복귀·위치 티칭·JOG 점검',SITE+'#plc')]
+        ('umjoo-case.jpg','03 / SENSOR & PROTOTYPE','음주 측정 데모와 시제품','개인 담당 · STM32 데모 · Fusion 360','MQ-3 데이터시트 AI 분석·초기 구동 시 사전 예열<br/>상태 머신 설계·시작/측정 신호·LED 전환<br/>Fusion 360 실측 케이스·센서 거치대 및 STL 출력<br/>얼굴 인식·실제 하드웨어 최종 통합은 팀원 담당','https://github.com/Umjoo-Cut/StmDemo')]
     for file,k,t,tech,body,url in projects:
         b.image(file,38,y,132,111)
         b.text(k,182,y,320,7,BLUE,True)
@@ -152,6 +160,45 @@ def portfolio():
         b.qr(url,514,y-5,'상세 / 코드',39)
         b.link('프로젝트 상세 보기',url,y-117,182,320)
         y-=137; b.line(y,color=BLUE); y-=10
+
+    y=b.title('02 / FACTORY AUTOMATION','PLC 기반 MPS 공정 제어','금속·비금속 분리 적재·배출  |  2인 팀 · MELSEC Q / MPS · GX Works2 / GT Designer3')
+    y=b.text('유도형 근접센서로 소재를 판별하고, 공급·가공·분배 후 누적 수량에 따라 창고 적재와 배출을 나누는 공정입니다.',38,y,W-76,9,leading=14)-12
+    left=(W-86)*.48; right=W-86-left
+    b.image('plc-control-panel.png',38,y,left,102)
+    b.rect(48+left,y,right,102,'#F3F5F8',LINE)
+    b.text('PROJECT ENVIRONMENT',58+left,y-11,right-20,8,ACCENT,True)
+    b.text('H/W  MELSEC Q PLC · MPS · 서보 모터',58+left,y-33,right-20,8.3)
+    b.text('S/W  GX Works2 · GT Designer3',58+left,y-57,right-20,8.3)
+    y-=107
+    b.text('PLC 제어반 · CPU 및 입출력 모듈',38,y,left,7.4,MUTED)
+    b.text('실제 MPS 장비에서 제어·화면 연동',48+left,y,right,7.4,MUTED)
+    y-=19; b.line(y,color=ACCENT); y-=13
+    y=b.text('담당 구현',38,y,W-76,10,bold=True)-6
+    for label,body in [
+        ('공정 시퀀스','공급 → 가공 → 분배 → 재질 판별 → 적재·배출. 누적 3개 이하는 창고 적재, 4개 이상은 배출 경로로 분기했습니다.'),
+        ('안전·복귀','비상정지·인터록·자가유지와 서보 원점 복귀·위치 티칭·JOG 동작을 구성했습니다.'),
+        ('HMI·신호','Main·Equipment·Manual·Servo 화면을 제작하고 M/D·I/O 주소 및 HMI·PLC 쓰기 영역을 정의했습니다.')]:
+        b.text(label,38,y,92,8,BLUE,True)
+        y=b.text(body,132,y,W-170,8,leading=12)-6
+    y-=3; b.line(y,color=ACCENT); y-=12
+    y=b.text('공정과 HMI 화면',38,y,W-76,10,bold=True)-8
+    unit=(W-96)/3
+    for i,(file,caption) in enumerate([
+        ('plc-equipment.jpg','Equipment · 동작 상태·수량'),
+        ('plc-manual.jpg','Manual · 적재·배출 조작'),
+        ('plc-servo.jpg','Servo · 원점·티칭·JOG')]):
+        xx=38+i*(unit+10)
+        b.image(file,xx,y,unit,105)
+        b.text(caption,xx,y-109,unit,7.4,BLUE,True)
+    y-=132; b.line(y,color=ACCENT); y-=12
+    y=b.text('문제 분석 · 대응',38,y,W-76,10,bold=True)-8
+    for label,body in [
+        ('주소 병합','기능별 래더와 HMI를 합칠 때 M/D 주소표로 신호 용도를 맞췄습니다.'),
+        ('서보 기동','전원 직후 기동 실패 조건을 확인해 초기 명령을 약 1초 지연했습니다.'),
+        ('수치 입력','HMI 입력과 PLC 제어의 시간·속도 단위가 달라 D 레지스터 값을 스케일링했습니다.')]:
+        b.text(label,38,y,82,8,ACCENT,True)
+        y=b.text(body,122,y,W-160,8,leading=12)-5
+    b.link('PLC·HMI 연동 시연 영상','https://youtu.be/znzzlSNY5Mo',y-4)
 
     y=b.title('02 / PROJECTS','문제 해결','직접 수행한 비교 실험과 구현 과정에서의 판단을 정리했습니다.')
     cases=[
