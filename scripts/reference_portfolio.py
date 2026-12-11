@@ -31,6 +31,10 @@ class Editorial(Book):
         yy=y-h-5
         if caption: yy=self.text(caption,x,yy,w,8,MUTED)-9
         return yy
+    def image_card(self,file,x,y,w,h,caption):
+        self.rect(x,y,w,h,'#FFFFFF',LINE)
+        self.image(file,x+4,y-4,w-8,h-25)
+        self.text(caption,x+7,y-h+18,w-14,7.4,BLUE,True)
     def qr(self,url,x,y,label,size=45):
         self.rect(x-3,y+3,size+8,size+18,'#FFFFFF')
         q=QrCodeWidget(url); a,b,c,d=q.getBounds(); scale=size/(c-a)
@@ -112,12 +116,9 @@ def portfolio():
         b.text(detail,xx+7,y-22,step_w-14,7.2,MUTED)
     y-=54
     y=b.text('관제 화면과 시뮬레이션',38,y,W-76,11,bold=True)-9
-    b.image('fms-dashboard.png',38,y,half,132)
-    b.image('fms-dashboard-live.png',48+half,y,half,132)
-    y-=138
-    b.text('Figma 관제 화면 설계',38,y,half,8.5,BLUE,True)
-    b.text('FMS 웹 관제 대시보드',48+half,y,half,8.5,BLUE,True)
-    y-=26; b.line(y); y-=14
+    b.image_card('fms-demo-system-overview.png',38,y,half,151,'로봇·FMS 연동 구성 · 팀 시연 자료')
+    b.image_card('fms-dashboard-live.png',48+half,y,half,151,'React 기반 FMS 관제 화면')
+    y-=164; b.line(y); y-=14
     y=b.text('검증 기준',38,y,W-76,9,ACCENT,True)-5
     y=b.text('목표 도착을 우선 확인하고, A* 경로와 AI 경로의 저장된 간선 가중치 합이 같으면 최단 거리 일치로 평가했습니다. 로봇 측 연동과 A*·예외 처리는 팀원 담당입니다.',38,y,W-76,8.6,leading=13)-14
     y=b.link('Figma 설계 보기','https://www.figma.com/make/z7YojOyW17K9Ld52J3RrW2/E1I6---AX-Multi-Robot-Logistics-FMS-Dashboard-Wireframe',y)
@@ -164,15 +165,19 @@ def portfolio():
     y=b.title('02 / FACTORY AUTOMATION','PLC 기반 MPS 공정 제어','금속·비금속 분리 적재·배출  |  2인 팀 · MELSEC Q / MPS · GX Works2 / GT Designer3')
     y=b.text('유도형 근접센서로 소재를 판별하고, 공급·가공·분배 후 누적 수량에 따라 창고 적재와 배출을 나누는 공정입니다.',38,y,W-76,9,leading=14)-12
     left=(W-86)*.48; right=W-86-left
-    b.image('plc-control-panel.png',38,y,left,102)
-    b.rect(48+left,y,right,102,'#F3F5F8',LINE)
-    b.text('PROJECT ENVIRONMENT',58+left,y-11,right-20,8,ACCENT,True)
-    b.text('H/W  MELSEC Q PLC · MPS · 서보 모터',58+left,y-33,right-20,8.3)
-    b.text('S/W  GX Works2 · GT Designer3',58+left,y-57,right-20,8.3)
-    y-=107
-    b.text('PLC 제어반 · CPU 및 입출력 모듈',38,y,left,7.4,MUTED)
-    b.text('실제 MPS 장비에서 제어·화면 연동',48+left,y,right,7.4,MUTED)
-    y-=19; b.line(y,color=ACCENT); y-=13
+    b.image_card('plc-mps-station.png',38,y,left,134,'MPS 공정 장치 · 투입·가공·적재·배출')
+    b.image_card('plc-control-panel.png',48+left,y,right,134,'PLC 제어반 · CPU 및 입출력 모듈')
+    y-=145
+    b.text('PROCESS FLOW',38,y,W-76,8,ACCENT,True)
+    y-=17
+    process=[('01  공급·가공·분배','소재 순차 이송'),('02  재질 판별','금속·비금속'),('03  창고 적재','누적 3개 이하'),('04  배출 경로','누적 4개 이상')]
+    pw=(W-106)/4
+    for i,(title,detail) in enumerate(process):
+        xx=38+i*(pw+10)
+        b.rect(xx,y,pw,42,'#F3F5F8',LINE)
+        b.text(title,xx+7,y-5,pw-14,7.8,BLUE,True)
+        b.text(detail,xx+7,y-23,pw-14,7.2,MUTED)
+    y-=54; b.line(y,color=ACCENT); y-=12
     y=b.text('담당 구현',38,y,W-76,10,bold=True)-6
     for label,body in [
         ('공정 시퀀스','공급 → 가공 → 분배 → 재질 판별 → 적재·배출. 누적 3개 이하는 창고 적재, 4개 이상은 배출 경로로 분기했습니다.'),
@@ -188,9 +193,8 @@ def portfolio():
         ('plc-manual.jpg','Manual · 적재·배출 조작'),
         ('plc-servo.jpg','Servo · 원점·티칭·JOG')]):
         xx=38+i*(unit+10)
-        b.image(file,xx,y,unit,105)
-        b.text(caption,xx,y-109,unit,7.4,BLUE,True)
-    y-=132; b.line(y,color=ACCENT); y-=12
+        b.image_card(file,xx,y,unit,119,caption)
+    y-=131; b.line(y,color=ACCENT); y-=12
     y=b.text('문제 분석 · 대응',38,y,W-76,10,bold=True)-8
     for label,body in [
         ('주소 병합','기능별 래더와 HMI를 합칠 때 M/D 주소표로 신호 용도를 맞췄습니다.'),
