@@ -1059,3 +1059,10 @@ body nav[aria-label="DX 포트폴리오 메뉴"] a{justify-content:center;text-a
 .dev-ref{display:inline-block;margin:14px 16px 0 0}
 #fms .ax-tech{column-gap:22px}
 .ax-tech>div{display:flex;flex-wrap:wrap;gap:6px}
+
+.dx-fleet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin:24px 0 32px}
+.dx-fleet img{display:block;width:100%;border:1px solid #ced9e6;border-radius:10px}
+.dx-fleet p,#jobboard .jb-overview p:not(.dx-intro){font-size:15px;line-height:1.75;color:#40536a;word-break:keep-all;margin:12px 0}
+.dx-fleet b{display:block;color:#193556}
+#fms .dx-fleet h3,#fms>h3,#jobboard .jb-overview h3{font-size:21px;margin:0;color:#193556;word-break:keep-all}
+@media(max-width:760px){.dx-fleet{grid-template-columns:1fr;gap:16px}}
